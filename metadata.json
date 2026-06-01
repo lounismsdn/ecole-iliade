@@ -1,0 +1,6 @@
+{
+  "name": "École Iliade",
+  "description": "LinkFlow: Close the rift linking signals and action. Shape scattered signals into meaningful outcomes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
