@@ -171,7 +171,7 @@ export default function Navbar({
                 id="lang-switcher-mobile"
                 onClick={toggleLanguage}
                 className={`flex items-center gap-1 text-xs font-semibold py-1 px-2.5 rounded-full border transition-all ${
-                  isScrolled 
+                  isOpen || isScrolled 
                     ? 'border-white/20 text-white' 
                     : 'border-navy/20 text-navy'
                 }`}
@@ -183,7 +183,7 @@ export default function Navbar({
               <button
                 id="mobile-menu-toggle"
                 onClick={() => setIsOpen(!isOpen)}
-                className={`p-2 rounded-lg ${isScrolled ? 'text-white' : 'text-navy'}`}
+                className={`p-2 rounded-lg flex items-center justify-center ${isOpen || isScrolled ? 'text-white' : 'text-navy'}`}
               >
                 {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
               </button>
@@ -202,14 +202,14 @@ export default function Navbar({
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: isRtl ? "-100%" : "100%" }}
             transition={{ type: "spring", stiffness: 350, damping: 30 }}
-            className="fixed inset-0 z-30 bg-navy/95 backdrop-blur-lg flex flex-col justify-center"
+            className="fixed inset-0 z-30 bg-navy/95 backdrop-blur-lg flex flex-col overflow-y-auto py-20"
             style={{ direction: isRtl ? 'rtl' : 'ltr' }}
           >
             <motion.div 
               variants={drawerContainerVariants}
               initial="hidden"
               animate="visible"
-              className="px-8 py-12 flex flex-col gap-6 text-center"
+              className="px-8 flex flex-col gap-6 text-center my-auto"
             >
               {menuItems.map((item) => {
                 const isActive = currentScreen === item.id || (item.id === 'formations' && currentScreen === 'formation-detail');
@@ -219,7 +219,7 @@ export default function Navbar({
                     key={item.id}
                     id={`mobile-link-${item.id}`}
                     onClick={() => handleNavigate(item.id as Screen)}
-                    className={`text-2xl font-serif tracking-wide py-2 transition-all ${
+                    className={`text-2xl font-serif tracking-wide py-2.5 min-h-[48px] flex items-center justify-center transition-all ${
                       isActive ? 'text-gold font-bold scale-105' : 'text-white/80 hover:text-gold'
                     }`}
                   >
@@ -236,7 +236,7 @@ export default function Navbar({
                 whileTap={{ scale: 0.98 }}
                 id="mobile-drawer-cta"
                 onClick={() => handleNavigate('admission')}
-                className="w-full py-4 bg-gold hover:bg-gold-hover text-navy font-bold tracking-wide rounded-xl shadow-lg shadow-gold/20 text-base cursor-pointer"
+                className="w-full py-4 min-h-[48px] bg-gold hover:bg-gold-hover text-navy font-bold tracking-wide rounded-xl shadow-lg shadow-gold/20 text-base cursor-pointer flex items-center justify-center"
               >
                 {isRtl ? 'سجل الآن في دوراتنا' : 'S’inscrire à une formation'}
               </motion.button>

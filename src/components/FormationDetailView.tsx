@@ -247,6 +247,37 @@ export default function FormationDetailView({
         </div>
 
       </div>
+
+      {/* Mobile-only Sticky CTA Bottom Bar */}
+      <div 
+        id="mobile-sticky-cta-bar"
+        className="fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200/50 py-3.5 pb-6 px-4 flex gap-3 shadow-[0_-8px_30px_rgba(0,0,0,0.08)] md:hidden"
+        style={{ direction: isRtl ? 'rtl' : 'ltr' }}
+      >
+        <button
+          onClick={() => {
+            setCurrentScreen('admission');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
+          className="flex-1 py-3 bg-navy hover:bg-gold hover:text-navy text-white text-xs font-bold uppercase tracking-wider rounded-xl transition-all shadow-md flex items-center justify-center cursor-pointer"
+        >
+          {isRtl ? 'تسجيل إداري فوري' : "S'inscrire"}
+        </button>
+        <a
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex-1 py-3 bg-[#25D366] hover:bg-[#20b855] text-white text-xs font-bold uppercase tracking-wider rounded-xl transition-all flex items-center justify-center gap-1.5 shadow-sm cursor-pointer"
+          style={{ direction: 'ltr' }}
+        >
+          <MessageCircle className="w-4 h-4 shrink-0" />
+          <span>{isRtl ? 'واتساب' : 'WhatsApp'}</span>
+        </a>
+      </div>
+
+      {/* Bottom spacer to prevent content overlap with sticky bar */}
+      <div className="h-20 md:hidden" />
+
     </div>
   );
 }

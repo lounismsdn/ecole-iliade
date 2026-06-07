@@ -816,8 +816,8 @@ export default function AdminCMSView({ language, formations, setFormations }: Ad
                       <label className="font-bold text-slate-500 uppercase tracking-wider text-[9px]">{isRtl ? 'السعر الأساسي (دج):' : 'Tarif Normal (DA) *'}</label>
                       <input 
                         type="number" 
-                        value={formationForm.price || 45000}
-                        onChange={(e) => setFormationForm({ ...formationForm, price: Number(e.target.value) })}
+                        value={formationForm.price !== undefined && formationForm.price !== null ? formationForm.price : ''}
+                        onChange={(e) => setFormationForm({ ...formationForm, price: e.target.value ? Number(e.target.value) : 0 })}
                         className="p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none"
                       />
                     </div>
@@ -1090,7 +1090,7 @@ export default function AdminCMSView({ language, formations, setFormations }: Ad
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {formations.map((f) => {
-                    const priceVal = f.price || 45000;
+                    const priceVal = f.price !== undefined && f.price !== null ? f.price : '';
                     const promoVal = f.promo_price || null;
                     return (
                       <div key={f.id} className="p-5 rounded-2xl border border-slate-200 bg-white space-y-4">
@@ -1102,7 +1102,7 @@ export default function AdminCMSView({ language, formations, setFormations }: Ad
                             <input 
                               type="number" 
                               value={priceVal} 
-                              onChange={(e) => handleUpdatePrice(f.id, Number(e.target.value), promoVal)}
+                              onChange={(e) => handleUpdatePrice(f.id, e.target.value ? Number(e.target.value) : 0, promoVal)}
                               className="p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none" 
                             />
                           </div>
@@ -1113,7 +1113,7 @@ export default function AdminCMSView({ language, formations, setFormations }: Ad
                               type="number" 
                               placeholder="Aucune promo"
                               value={promoVal || ''} 
-                              onChange={(e) => handleUpdatePrice(f.id, priceVal, e.target.value ? Number(e.target.value) : null)}
+                              onChange={(e) => handleUpdatePrice(f.id, f.price !== undefined && f.price !== null ? f.price : 0, e.target.value ? Number(e.target.value) : null)}
                               className="p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none" 
                             />
                           </div>
@@ -1122,7 +1122,7 @@ export default function AdminCMSView({ language, formations, setFormations }: Ad
                         <div className="flex items-center justify-between pt-2">
                           <span className="text-[10px] text-slate-400">Installment plans active</span>
                           <span className="font-bold text-gold-hover font-mono">
-                            {promoVal ? `${promoVal.toLocaleString()} DA` : `${priceVal.toLocaleString()} DA`}
+                            {promoVal ? `${promoVal.toLocaleString()} DA` : (f.price ? `${f.price.toLocaleString()} DA` : (isRtl ? 'السعر عند الطلب' : 'Tarif sur demande'))}
                           </span>
                         </div>
                       </div>

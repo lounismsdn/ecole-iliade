@@ -32,7 +32,7 @@ export default function ContactView({ language }: ContactViewProps) {
   };
 
   const adminTel = '0542 89 07 03 / 0697 64 89 80';
-  const adminEmail = 'ecoleiliade@gmail.com';
+  const adminEmail = 'contact@ecoleiliade.com';
   const whatsappUrl = `https://wa.me/213542890703?text=${encodeURIComponent(
     isRtl ? 'مرحباً، أود طرح سؤال بخصوص مدرسة إيلياد.' : 'Bonjour, je souhaite poser une question à l’École Iliade.'
   )}`;
@@ -236,7 +236,7 @@ export default function ContactView({ language }: ContactViewProps) {
             </div>
 
             {/* 2. Interactive Google Map */}
-            <div id="google-map-container" className="bg-white rounded-2xl border border-navy/5 shadow-md overflow-hidden flex flex-col min-h-[320px] relative">
+            <div id="google-map-container" className="bg-white rounded-2xl border border-navy/5 shadow-md overflow-hidden flex flex-col min-h-[250px] sm:min-h-[320px] relative">
               {/* Map Title Bar */}
               <div className="bg-navy px-4 py-3 text-white flex justify-between items-center text-xs">
                 <div className="flex items-center gap-2">
@@ -257,7 +257,7 @@ export default function ContactView({ language }: ContactViewProps) {
               </div>
 
               {/* Live Iframe Map */}
-              <div className="flex-1 w-full h-full relative min-h-[260px]">
+              <div className="flex-1 w-full h-full relative min-h-[190px] sm:min-h-[260px]">
                 <iframe
                   src="https://maps.google.com/maps?q=36.7456992,5.0512856+(École%20ILIADE%20formation)&t=&z=17&ie=UTF8&iwloc=&output=embed"
                   width="100%"

@@ -210,3 +210,64 @@ INSERT INTO cms_homepage_sections (section_type, display_order, config) VALUES
 ('partners', 6, '{"enabled": true}'::jsonb),
 ('cta', 7, '{"enabled": true}'::jsonb)
 ON CONFLICT (section_type) DO NOTHING;
+
+
+-- ==========================================
+-- ONLINE/WALK-IN ADMISSIONS & BILLING TABLES
+-- ==========================================
+
+-- 11. PROFILES TABLE (For Admin / Sub-admin roles)
+CREATE TABLE IF NOT EXISTS profiles (
+    id UUID PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,
+    role TEXT NOT NULL DEFAULT 'sub_admin' CHECK (role IN ('admin', 'sub_admin')),
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+);
+
+-- 12. REGISTRATIONS TABLE
+CREATE TABLE IF NOT EXISTS registrations (
+    id TEXT PRIMARY KEY,
+    full_name TEXT NOT NULL,
+    phone TEXT NOT NULL,
+    email TEXT,
+    selected_course_id TEXT REFERENCES cms_formations(id) ON DELETE SET NULL,
+    birthdate DATE,
+    registration_type TEXT NOT NULL CHECK (registration_type IN ('online', 'walk-in')),
+    status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'approved', 'rejected', 'waitlist')),
+    has_birth_cert BOOLEAN DEFAULT false,
+    has_school_cert BOOLEAN DEFAULT false,
+    has_id_copy BOOLEAN DEFAULT false,
+    has_medical_certs BOOLEAN DEFAULT false,
+    has_police_clearance BOOLEAN DEFAULT false,
+    has_residence_cert BOOLEAN DEFAULT false,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+);
+
+-- 13. BILLING LEDGERS TABLE
+CREATE TABLE IF NOT EXISTS billing_ledgers (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    registration_id TEXT REFERENCES registrations(id) ON DELETE CASCADE UNIQUE,
+    total_due NUMERIC NOT NULL DEFAULT 45000,
+    total_paid NUMERIC NOT NULL DEFAULT 0,
+    registration_fee_paid BOOLEAN DEFAULT false,
+    tranche_1_paid BOOLEAN DEFAULT false,
+    tranche_2_paid BOOLEAN DEFAULT false,
+    tranche_3_paid BOOLEAN DEFAULT false,
+    payment_method TEXT CHECK (payment_method IN ('cash', 'ccp', 'transfer')),
+    last_updated TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+);
+
+-- Enable RLS
+ALTER TABLE profiles ENABLE ROW LEVEL SECURITY;
+ALTER TABLE registrations ENABLE ROW LEVEL SECURITY;
+ALTER TABLE billing_ledgers ENABLE ROW LEVEL SECURITY;
+
+-- Create Policies
+CREATE POLICY "Allow public read of profiles" ON profiles FOR SELECT USING (true);
+CREATE POLICY "Allow public insert of registrations" ON registrations FOR INSERT WITH CHECK (true);
+CREATE POLICY "Allow public insert of billing_ledgers" ON billing_ledgers FOR INSERT WITH CHECK (true);
+
+-- Admin Access
+CREATE POLICY "Admin All Profiles" ON profiles FOR ALL TO authenticated USING (true);
+CREATE POLICY "Admin All Registrations" ON registrations FOR ALL TO authenticated USING (true);
+CREATE POLICY "Admin All Billing Ledgers" ON billing_ledgers FOR ALL TO authenticated USING (true);
+

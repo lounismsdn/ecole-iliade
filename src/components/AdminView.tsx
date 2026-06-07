@@ -210,7 +210,7 @@ export default function AdminView({ language, userRole, setUserRole, formations,
     email: '',
     birthDate: '',
     selectedCourseId: formations[0]?.id || '',
-    totalDue: 45000,
+    totalDue: formations[0]?.price !== undefined && formations[0]?.price !== null ? formations[0].price : 45000,
     initialPaid: 2000,
     paymentMethod: 'cash' as 'cash' | 'ccp' | 'transfer',
     docs: {
@@ -282,6 +282,92 @@ export default function AdminView({ language, userRole, setUserRole, formations,
       subscription?.unsubscribe();
     };
   }, [setUserRole]);
+
+  // Fetch registrations from Supabase when connected
+  useEffect(() => {
+    const supabase = getSupabase();
+    if (!supabase) return;
+
+    async function fetchRegistrations() {
+      try {
+        const { data: dbRegs, error: regError } = await supabase
+          .from('registrations')
+          .select('*');
+        if (regError) throw regError;
+
+        const { data: dbBillings, error: billError } = await supabase
+          .from('billing_ledgers')
+          .select('*');
+        if (billError) throw billError;
+
+        if (dbRegs) {
+          setStudents((prev: Student[]) => {
+            const mapped: Student[] = dbRegs.map((dbRow: any) => {
+              const ledger = dbBillings?.find((b: any) => b.registration_id === dbRow.id) || {};
+              const totalPaid = ledger.total_paid ? Number(ledger.total_paid) : 0;
+              const totalDue = ledger.total_due !== undefined && ledger.total_due !== null ? Number(ledger.total_due) : 45000;
+              
+              // Reconstruct payments array
+              const paymentsList: Payment[] = [];
+              if (totalPaid > 0) {
+                const regFee = Math.min(2000, totalPaid);
+                paymentsList.push({
+                  id: `pay-fee-${dbRow.id}`,
+                  date: dbRow.created_at ? dbRow.created_at.split('T')[0] : new Date().toISOString().split('T')[0],
+                  amount: regFee,
+                  method: ledger.payment_method || 'cash',
+                  label: 'Frais d’inscription (2000 DA)'
+                });
+                
+                if (totalPaid > 2000) {
+                  paymentsList.push({
+                    id: `pay-t1-${dbRow.id}`,
+                    date: ledger.last_updated ? ledger.last_updated.split('T')[0] : new Date().toISOString().split('T')[0],
+                    amount: totalPaid - 2000,
+                    method: ledger.payment_method || 'cash',
+                    label: 'Versement Tranche'
+                  });
+                }
+              }
+
+              // Look for local storage state to preserve document photos checkbox
+              const localMatch = prev.find((p: Student) => p.id === dbRow.id);
+
+              return {
+                id: dbRow.id,
+                fullName: dbRow.full_name,
+                phone: dbRow.phone,
+                email: dbRow.email || '',
+                birthDate: dbRow.birthdate || '',
+                selectedCourseId: dbRow.selected_course_id || '',
+                registrationType: dbRow.registration_type as 'online' | 'walk-in',
+                status: dbRow.status as 'pending' | 'approved' | 'rejected' | 'waitlist',
+                docs: {
+                  birthCert: !!dbRow.has_birth_cert,
+                  schoolCert: !!dbRow.has_school_cert,
+                  idCopy: !!dbRow.has_id_copy,
+                  medicalCert: !!dbRow.has_medical_certs,
+                  photos: localMatch ? localMatch.docs.photos : false
+                },
+                totalDue,
+                totalPaid,
+                payments: paymentsList,
+                createdAt: dbRow.created_at || new Date().toISOString()
+              };
+            });
+
+            // Merge in any students that only exist in local state
+            const localOnly = prev.filter((p: Student) => !mapped.some((m: Student) => m.id === p.id));
+            return [...mapped, ...localOnly];
+          });
+        }
+      } catch (err) {
+        console.error('Error fetching registrations from Supabase:', err);
+      }
+    }
+
+    fetchRegistrations();
+  }, []);
 
   // Support manual URL or hash based query parameters (e.g., ?tab=finances or #finances)
   useEffect(() => {
@@ -371,7 +457,7 @@ export default function AdminView({ language, userRole, setUserRole, formations,
       registrationType: 'walk-in',
       status: 'approved',
       docs: { ...newWalkIn.docs },
-      totalDue: isSub ? 45000 : Number(newWalkIn.totalDue),
+      totalDue: isSub ? (formations.find(f => f.id === newWalkIn.selectedCourseId)?.price ?? 45000) : Number(newWalkIn.totalDue),
       totalPaid: isSub ? 0 : Number(newWalkIn.initialPaid),
       payments: firstPayment,
       createdAt: new Date().toISOString()
@@ -440,32 +526,69 @@ export default function AdminView({ language, userRole, setUserRole, formations,
   };
 
   const toggleDocument = (studentId: string, docKey: keyof Student['docs']) => {
-    setStudents(prev => prev.map(std => {
+    let nextValue = false;
+    setStudents((prev: Student[]) => prev.map((std: Student) => {
       if (std.id === studentId) {
+        nextValue = !std.docs[docKey];
         return {
           ...std,
           docs: {
             ...std.docs,
-            [docKey]: !std.docs[docKey]
+            [docKey]: nextValue
           }
         };
       }
       return std;
     }));
+
+    const dbColumnMap: Record<string, string> = {
+      birthCert: 'has_birth_cert',
+      schoolCert: 'has_school_cert',
+      idCopy: 'has_id_copy',
+      medicalCert: 'has_medical_certs'
+    };
+
+    const dbCol = dbColumnMap[docKey];
+    if (dbCol) {
+      const supabase = getSupabase();
+      if (supabase) {
+        supabase.from('registrations').update({
+          [dbCol]: nextValue
+        }).eq('id', studentId).then(({ error }: any) => {
+          if (error) console.error(`Error updating document ${docKey} on Supabase:`, error);
+        });
+      }
+    }
   };
 
   const handleUpdateStatus = (studentId: string, status: Student['status']) => {
-    setStudents(prev => prev.map(std => {
+    setStudents((prev: Student[]) => prev.map((std: Student) => {
       if (std.id === studentId) {
         return { ...std, status };
       }
       return std;
     }));
+
+    const supabase = getSupabase();
+    if (supabase) {
+      supabase.from('registrations').update({
+        status
+      }).eq('id', studentId).then(({ error }: any) => {
+        if (error) console.error("Error updating status on Supabase:", error);
+      });
+    }
   };
 
   const handleDeleteStudent = (studentId: string) => {
     if (confirm(language === 'ar' ? 'هل أنت متأكد من حذف هذا السجل؟' : 'Confirmer la suppression de cet étudiant ?')) {
-      setStudents(prev => prev.filter(std => std.id !== studentId));
+      setStudents((prev: Student[]) => prev.filter((std: Student) => std.id !== studentId));
+
+      const supabase = getSupabase();
+      if (supabase) {
+        supabase.from('registrations').delete().eq('id', studentId).then(({ error }: any) => {
+          if (error) console.error("Error deleting registration from Supabase:", error);
+        });
+      }
     }
   };
 
@@ -475,9 +598,13 @@ export default function AdminView({ language, userRole, setUserRole, formations,
   const [newPayLabel, setNewPayLabel] = useState<string>('Versement Tranche');
 
   const handleAddPayment = (studentId: string) => {
-    setStudents(prev => prev.map(std => {
+    let finalPaid = 0;
+    let finalDue = 45000;
+    setStudents((prev: Student[]) => prev.map((std: Student) => {
       if (std.id === studentId) {
         const nextPaid = std.totalPaid + newPayAmount;
+        finalPaid = nextPaid > std.totalDue ? std.totalDue : nextPaid;
+        finalDue = std.totalDue;
         const newPayment: Payment = {
           id: `pay-${Date.now()}`,
           date: new Date().toISOString().split('T')[0],
@@ -487,16 +614,31 @@ export default function AdminView({ language, userRole, setUserRole, formations,
         };
         return {
           ...std,
-          totalPaid: nextPaid > std.totalDue ? std.totalDue : nextPaid,
+          totalPaid: finalPaid,
           payments: [...std.payments, newPayment]
         };
       }
       return std;
     }));
+
+    const supabase = getSupabase();
+    if (supabase) {
+      supabase.from('billing_ledgers').upsert({
+        registration_id: studentId,
+        total_due: finalDue,
+        total_paid: finalPaid,
+        registration_fee_paid: finalPaid >= 2000,
+        tranche_1_paid: finalPaid > 2000,
+        payment_method: newPayMethod,
+        last_updated: new Date().toISOString()
+      }).then(({ error }: any) => {
+        if (error) console.error("Error updating billing ledger on Supabase:", error);
+      });
+    }
+
     alert(language === 'ar' ? 'تم قيد الدفعة بنجاح' : 'Versement enregistré avec succès !');
   };
 
-  // Seating capacity changes
   const handleUpdateSeatCapacity = (courseId: string, capacity: number) => {
     setCourseSeating(prev => ({
       ...prev,
@@ -1539,7 +1681,15 @@ export default function AdminView({ language, userRole, setUserRole, formations,
                   <label className="font-bold text-navy uppercase tracking-wider">{isRtl ? 'التكوين / التخصص المرغوب *' : 'Spécialité *'}</label>
                   <select
                     value={newWalkIn.selectedCourseId}
-                    onChange={(e) => setNewWalkIn(prev => ({ ...prev, selectedCourseId: e.target.value }))}
+                    onChange={(e) => {
+                      const selectedCourse = formations.find(f => f.id === e.target.value);
+                      const coursePrice = selectedCourse?.price !== undefined && selectedCourse?.price !== null ? selectedCourse.price : 45000;
+                      setNewWalkIn(prev => ({ 
+                        ...prev, 
+                        selectedCourseId: e.target.value,
+                        totalDue: coursePrice
+                      }));
+                    }}
                     className="w-full bg-slate-50 border border-slate-200 focus:border-gold py-2.5 px-3 rounded-xl outline-none font-semibold text-navy font-serif"
                   >
                     {formations.map(f => (

@@ -160,7 +160,7 @@ export default function HomeView({ language, setCurrentScreen, setSelectedFormat
               <motion.h1 
                 variants={itemVariants}
                 id="hero-headline" 
-                className="text-3.5xl sm:text-5xl md:text-[54px] leading-tight font-serif font-bold text-navy tracking-tight"
+                className="text-3xl sm:text-5xl md:text-[54px] leading-tight font-serif font-bold text-navy tracking-tight"
               >
                 {isRtl ? (
                   <>
@@ -308,23 +308,23 @@ export default function HomeView({ language, setCurrentScreen, setSelectedFormat
                 <motion.div
                   variants={floatAnimation(0.2)}
                   animate="animate"
-                  className="absolute bottom-6 -left-8 sm:-left-12 z-20 bg-white p-5 sm:p-6 rounded-3xl shadow-[0_15px_50px_-15px_rgba(0,0,0,0.15)] border border-slate-100 flex flex-col items-center justify-center text-center select-none w-48 sm:w-56 animate-fade-in"
+                  className="absolute bottom-6 left-2 sm:-left-12 z-20 bg-white p-3.5 sm:p-6 rounded-3xl shadow-[0_15px_50px_-15px_rgba(0,0,0,0.15)] border border-slate-100 flex flex-col items-center justify-center text-center select-none w-[160px] sm:w-56 animate-fade-in"
                 >
                   {/* Avatars */}
-                  <div className="flex -space-x-3 mb-4">
-                    <img className="w-8 h-8 rounded-full border-2 border-white object-cover shadow-sm" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=150" alt="Student" />
-                    <img className="w-8 h-8 rounded-full border-2 border-white object-cover shadow-sm" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=150" alt="Student" />
-                    <img className="w-8 h-8 rounded-full border-2 border-white object-cover shadow-sm" src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=150" alt="Student" />
-                    <img className="w-8 h-8 rounded-full border-2 border-white object-cover shadow-sm" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=150" alt="Student" />
-                    <div className="w-8 h-8 rounded-full border-2 border-white bg-[#FD6B52] text-white text-[9px] font-bold flex items-center justify-center shadow-sm">
+                  <div className="flex -space-x-2.5 sm:-space-x-3 mb-3 sm:mb-4">
+                    <img className="w-6 h-6 sm:w-8 sm:h-8 rounded-full border-2 border-white object-cover shadow-sm" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=150" alt="Student" />
+                    <img className="w-6 h-6 sm:w-8 sm:h-8 rounded-full border-2 border-white object-cover shadow-sm" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=150" alt="Student" />
+                    <img className="w-6 h-6 sm:w-8 sm:h-8 rounded-full border-2 border-white object-cover shadow-sm" src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=150" alt="Student" />
+                    <img className="w-6 h-6 sm:w-8 sm:h-8 rounded-full border-2 border-white object-cover shadow-sm" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=150" alt="Student" />
+                    <div className="w-6 h-6 sm:w-8 sm:h-8 rounded-full border-2 border-white bg-[#FD6B52] text-white text-[8px] sm:text-[9px] font-bold flex items-center justify-center shadow-sm">
                       2K+
                     </div>
                   </div>
 
-                  <p className="text-xl sm:text-2xl font-bold font-sans text-navy tracking-tight">
+                  <p className="text-lg sm:text-2xl font-bold font-sans text-navy tracking-tight">
                     {isRtl ? '+١,٢٠٠' : '+1,200'}
                   </p>
-                  <p className="text-[10px] text-slate-500 font-semibold uppercase tracking-wider mt-1">
+                  <p className="text-[9px] sm:text-[10px] text-slate-500 font-semibold uppercase tracking-wider mt-0.5 sm:mt-1">
                     {isRtl ? 'خريج مدمج مهنياً' : 'Lauréats Placées'}
                   </p>
                 </motion.div>
@@ -404,26 +404,26 @@ export default function HomeView({ language, setCurrentScreen, setSelectedFormat
             </h2>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-5">
-            <div className="bg-pastel-purple py-6 px-5 rounded-2xl text-center flex flex-col items-center gap-3 hover:scale-105 transition-transform duration-300 cursor-pointer shadow-sm">
-              <span className="text-3xl">🍳</span>
-              <h3 className="font-bold text-xs font-sans tracking-tight">{isRtl ? 'Arts Culinaires' : 'Arts Culinaires'}</h3>
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-5">
+            <div className="bg-pastel-purple py-4 px-2.5 sm:py-6 sm:px-5 rounded-2xl text-center flex flex-col items-center gap-2 sm:gap-3 hover:scale-105 transition-transform duration-300 cursor-pointer shadow-sm">
+              <span className="text-2xl sm:text-3xl">🍳</span>
+              <h3 className="font-bold text-[10px] xs:text-xs sm:text-xs font-sans tracking-tight">{isRtl ? 'Arts Culinaires' : 'Arts Culinaires'}</h3>
             </div>
-            <div className="bg-pastel-orange py-6 px-5 rounded-2xl text-center flex flex-col items-center gap-3 hover:scale-105 transition-transform duration-300 cursor-pointer shadow-sm">
-              <span className="text-3xl">🍰</span>
-              <h3 className="font-bold text-xs font-sans tracking-tight">{isRtl ? 'Haute Pâtisserie' : 'Haute Pâtisserie'}</h3>
+            <div className="bg-pastel-orange py-4 px-2.5 sm:py-6 sm:px-5 rounded-2xl text-center flex flex-col items-center gap-2 sm:gap-3 hover:scale-105 transition-transform duration-300 cursor-pointer shadow-sm">
+              <span className="text-2xl sm:text-3xl">🍰</span>
+              <h3 className="font-bold text-[10px] xs:text-xs sm:text-xs font-sans tracking-tight">{isRtl ? 'Haute Pâtisserie' : 'Haute Pâtisserie'}</h3>
             </div>
-            <div className="bg-pastel-blue py-6 px-5 rounded-2xl text-center flex flex-col items-center gap-3 hover:scale-105 transition-transform duration-300 cursor-pointer shadow-sm">
-              <span className="text-3xl">🏨</span>
-              <h3 className="font-bold text-xs font-sans tracking-tight">{isRtl ? 'Réception Hôtelière' : 'Réception Hôtelière'}</h3>
+            <div className="bg-pastel-blue py-4 px-2.5 sm:py-6 sm:px-5 rounded-2xl text-center flex flex-col items-center gap-2 sm:gap-3 hover:scale-105 transition-transform duration-300 cursor-pointer shadow-sm">
+              <span className="text-2xl sm:text-3xl">🏨</span>
+              <h3 className="font-bold text-[10px] xs:text-xs sm:text-xs font-sans tracking-tight">{isRtl ? 'Réception Hôtelière' : 'Réception Hôtelière'}</h3>
             </div>
-            <div className="bg-pastel-pink py-6 px-5 rounded-2xl text-center flex flex-col items-center gap-3 hover:scale-105 transition-transform duration-300 cursor-pointer shadow-sm">
-              <span className="text-3xl">🍕</span>
-              <h3 className="font-bold text-xs font-sans tracking-tight">{isRtl ? 'Pizzaiolo & Fast-Food' : 'Pizzaiolo & Fast-Food'}</h3>
+            <div className="bg-pastel-pink py-4 px-2.5 sm:py-6 sm:px-5 rounded-2xl text-center flex flex-col items-center gap-2 sm:gap-3 hover:scale-105 transition-transform duration-300 cursor-pointer shadow-sm">
+              <span className="text-2xl sm:text-3xl">🍕</span>
+              <h3 className="font-bold text-[10px] xs:text-xs sm:text-xs font-sans tracking-tight">{isRtl ? 'Pizzaiolo & Fast-Food' : 'Pizzaiolo & Fast-Food'}</h3>
             </div>
-            <div className="bg-pastel-teal py-6 px-5 rounded-2xl text-center flex flex-col items-center gap-3 hover:scale-105 transition-transform duration-300 cursor-pointer shadow-sm">
-              <span className="text-3xl">🛡️</span>
-              <h3 className="font-bold text-xs font-sans tracking-tight">{isRtl ? 'Hygiène & HSE' : 'Hygiène & HSE'}</h3>
+            <div className="bg-pastel-teal py-4 px-2.5 sm:py-6 sm:px-5 rounded-2xl text-center flex flex-col items-center gap-2 sm:gap-3 hover:scale-105 transition-transform duration-300 cursor-pointer shadow-sm">
+              <span className="text-2xl sm:text-3xl">🛡️</span>
+              <h3 className="font-bold text-[10px] xs:text-xs sm:text-xs font-sans tracking-tight">{isRtl ? 'Hygiène & HSE' : 'Hygiène & HSE'}</h3>
             </div>
           </div>
         </div>
@@ -536,7 +536,7 @@ export default function HomeView({ language, setCurrentScreen, setSelectedFormat
                     {/* Bottom Price + Details view actions row */}
                     <div className="flex items-center justify-between border-t border-slate-100 pt-3 mt-1">
                       <span className="text-sm font-extrabold text-navy font-mono">
-                        {form.price ? `${form.price.toLocaleString()} DA` : 'Gratuit'}
+                        {form.price ? `${form.price.toLocaleString()} DA` : (isRtl ? 'السعر عند الطلب' : 'Tarif sur demande')}
                       </span>
                       
                       <button

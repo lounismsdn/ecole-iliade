@@ -148,7 +148,7 @@ export default function Footer({ language, setCurrentScreen, setSelectedFormatio
 
               <div className="flex items-center gap-2">
                 <Mail className="w-4.5 h-4.5 text-gold shrink-0" />
-                <span className="break-all">ecoleiliade@gmail.com</span>
+                <span className="break-all">contact@ecoleiliade.com</span>
               </div>
             </div>
 

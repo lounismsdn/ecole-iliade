@@ -26,7 +26,7 @@ export default function FloatingWhatsApp({ language }: FloatingWhatsAppProps) {
       target="_blank"
       id="floating-whatsapp-btn"
       rel="noopener noreferrer"
-      className="fixed bottom-6 right-6 z-50 flex items-center gap-2 bg-[#25D366] text-white py-3 px-5 rounded-full shadow-2xl hover:bg-[#20b855] hover:scale-105 active:scale-95 transition-all duration-300 font-medium text-sm group"
+      className="fixed bottom-6 right-6 z-50 flex items-center justify-center bg-[#25D366] text-white p-3.5 md:py-3 md:px-5 rounded-full shadow-2xl hover:bg-[#20b855] hover:scale-105 active:scale-95 transition-all duration-300 font-medium text-sm group"
       style={{ direction: 'ltr' }} // Always maintain neat button structure
     >
       <div className="relative">
@@ -36,7 +36,7 @@ export default function FloatingWhatsApp({ language }: FloatingWhatsAppProps) {
           <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-yellow-400"></span>
         </span>
       </div>
-      <span className="max-w-0 overflow-hidden group-hover:max-w-xs transition-all duration-500 ease-in-out whitespace-nowrap md:max-w-xs">
+      <span className="hidden md:inline-block max-w-0 md:max-w-xs overflow-hidden group-hover:max-w-xs transition-all duration-500 ease-in-out whitespace-nowrap">
         {text}
       </span>
     </a>

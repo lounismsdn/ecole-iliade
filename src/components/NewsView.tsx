@@ -110,7 +110,7 @@ export default function NewsView({ language, setCurrentScreen }: NewsViewProps) 
         {selectedNews && (
           <div id="news-details-modal" className="fixed inset-0 z-50 bg-navy/80 backdrop-blur-sm flex items-center justify-center p-4">
             <div 
-              className="bg-white rounded-2xl max-w-xl w-full border border-navy/10 overflow-hidden shadow-2xl flex flex-col relative animate-fade-in"
+              className="bg-white rounded-2xl max-w-xl w-full border border-navy/10 overflow-hidden shadow-2xl flex flex-col relative animate-fade-in max-h-[90vh] overflow-y-auto"
               style={{ direction: isRtl ? 'rtl' : 'ltr' }}
             >
               

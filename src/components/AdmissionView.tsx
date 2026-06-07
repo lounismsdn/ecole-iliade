@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Language, Formation } from '../types';
 import { motion, AnimatePresence } from 'motion/react';
+import { getSupabase } from '../lib/supabase';
 
 import { 
   Check, Upload, FileText, CheckCircle2, MessageSquare, 
@@ -102,6 +103,87 @@ export default function AdmissionView({
     { id: 'universitaire', label: { fr: 'Universitaire', ar: 'دراسات جامعية' } }
   ];
 
+  const submitRegistration = async () => {
+    const defaultPrice = selectedFormationObj?.price !== undefined && selectedFormationObj?.price !== null ? selectedFormationObj.price : 45000;
+    
+    // Construct local student state structure
+    const newStudent = {
+      id: registrationId,
+      fullName: fullName,
+      phone: tel,
+      email: email,
+      birthDate: birthDate,
+      selectedCourseId: selectedFormation,
+      registrationType: 'online' as const,
+      status: 'pending' as const,
+      docs: {
+        birthCert: uploadedFiles.naissance?.status === 'completed',
+        schoolCert: uploadedFiles.scolarite?.status === 'completed',
+        idCopy: uploadedFiles.cni?.status === 'completed',
+        medicalCert: uploadedFiles.medical?.status === 'completed',
+        photos: uploadedFiles.photo?.status === 'completed',
+      },
+      totalDue: defaultPrice,
+      totalPaid: 0,
+      payments: [],
+      createdAt: new Date().toISOString()
+    };
+
+    // Save to local storage first (merging with existing array if it exists)
+    try {
+      const saved = localStorage.getItem('iliade_students');
+      const existing = saved ? JSON.parse(saved) : [];
+      if (!existing.some((s: any) => s.id === newStudent.id)) {
+        localStorage.setItem('iliade_students', JSON.stringify([newStudent, ...existing]));
+      }
+    } catch (e) {
+      console.error('Failed to save registration to localStorage', e);
+    }
+
+    // Save to Supabase
+    const supabase = getSupabase();
+    if (supabase) {
+      try {
+        const { error: regError } = await supabase.from('registrations').insert({
+          id: newStudent.id,
+          full_name: newStudent.fullName,
+          phone: newStudent.phone,
+          email: newStudent.email,
+          selected_course_id: newStudent.selectedCourseId,
+          birthdate: newStudent.birthDate,
+          registration_type: 'online',
+          status: newStudent.status,
+          has_birth_cert: newStudent.docs.birthCert,
+          has_school_cert: newStudent.docs.schoolCert,
+          has_id_copy: newStudent.docs.idCopy,
+          has_medical_certs: newStudent.docs.medicalCert,
+          has_police_clearance: false,
+          has_residence_cert: false,
+          created_at: newStudent.createdAt
+        });
+
+        if (regError) throw regError;
+
+        const { error: billError } = await supabase.from('billing_ledgers').insert({
+          registration_id: newStudent.id,
+          total_due: newStudent.totalDue,
+          total_paid: newStudent.totalPaid,
+          registration_fee_paid: false,
+          tranche_1_paid: false,
+          tranche_2_paid: false,
+          tranche_3_paid: false,
+          payment_method: null,
+          last_updated: new Date().toISOString()
+        });
+
+        if (billError) throw billError;
+        console.log('Registration successfully saved to Supabase');
+      } catch (err: any) {
+        console.error('Error saving registration to Supabase:', err.message);
+      }
+    }
+  };
+
   const handleNextStep = () => {
     setValidationError('');
     if (currentStep === 1) {
@@ -128,6 +210,7 @@ export default function AdmissionView({
           : 'Veuillez téléverser obligatoirement votre CNI et votre Photo d’identité pour continuer.');
         return;
       }
+      submitRegistration();
     }
 
     if (currentStep < totalSteps) {
@@ -374,7 +457,7 @@ export default function AdmissionView({
             </div>
           </div>
 
-          <div className="p-8 sm:p-12 font-sans text-xs">
+          <div className="p-4 sm:p-8 md:p-12 font-sans text-xs">
             
             {validationError && (
               <div id="validation-alert" className="mb-6 p-4 bg-red-50 border-r-4 border-red-500 text-red-800 rounded-xl flex items-start gap-2.5 animate-fade-in">
@@ -605,7 +688,7 @@ export default function AdmissionView({
                                     <div className="flex items-center gap-2 truncate flex-grow">
                                       <FileText className="w-4 h-4 text-gold shrink-0" />
                                       <div className="truncate">
-                                        <p className="font-bold text-navy truncate max-w-[100px]" title={file.name}>{file.name}</p>
+                                        <p className="font-bold text-navy truncate max-w-[100px] xs:max-w-[180px] sm:max-w-[120px]" title={file.name}>{file.name}</p>
                                         <p className="text-[9px] text-slate-400">{file.size}</p>
                                       </div>
                                     </div>
