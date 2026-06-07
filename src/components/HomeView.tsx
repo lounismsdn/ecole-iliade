@@ -42,6 +42,39 @@ const floatAnimation = (delay: number) => ({
   }
 });
 
+const StarIcon = ({ className }: { className?: string }) => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" className={className}>
+    <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" fill="currentColor" />
+  </svg>
+);
+
+const heroCards = [
+  {
+    id: 'patisserie',
+    image: 'https://images.unsplash.com/photo-1550617931-e17a7b70dce2?auto=format&fit=crop&q=80&w=800',
+    title: { fr: 'Pâtisserie', ar: 'حلويات' }
+  },
+  {
+    id: 'hotellerie',
+    image: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&q=80&w=800',
+    title: { fr: 'Hôtellerie', ar: 'فندقة' }
+  },
+  {
+    id: 'gastronomie',
+    image: 'https://images.unsplash.com/photo-1607247098731-5bf6416d2e8c?auto=format&fit=crop&q=80&w=800',
+    title: { fr: 'Gastronomie', ar: 'فن الطبخ' }
+  },
+  {
+    id: 'cuisine',
+    image: 'https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&q=80&w=800',
+    title: { fr: 'Cuisine', ar: 'طبخ' }
+  },
+  {
+    id: 'tourisme',
+    image: 'https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&q=80&w=800',
+    title: { fr: 'Tourisme', ar: 'سياحة' }
+  }
+];
 
 interface HomeViewProps {
   language: Language;
@@ -129,81 +162,52 @@ export default function HomeView({ language, setCurrentScreen, setSelectedFormat
           animate="visible"
           className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10"
         >
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
             
-            {/* Left Content Column */}
-            <div className="lg:col-span-7 flex flex-col gap-6 text-center lg:text-left">
+            {/* Left Content Column (45% on desktop: lg:col-span-5) */}
+            <div className="lg:col-span-5 flex flex-col gap-6 text-center lg:text-left">
               
-              {/* State-approved Badge + Accreditation */}
-              <motion.div variants={itemVariants} className="flex flex-wrap gap-2.5 justify-center lg:justify-start">
-                <div 
-                  id="hero-approved-badge" 
-                  className="flex items-center gap-2 bg-[#EAF7F5] text-[#00A88F] border border-[#00A88F]/25 py-1.5 px-4 rounded-full w-fit text-xs font-semibold tracking-wider shadow-sm animate-fade-in"
-                >
-                  <span className="text-amber-500 font-bold animate-pulse">⚡</span>
-                  <span>
-                    {isRtl ? 'مدرسة مرخصة ومعتمدة من طرف الدولة الجزائرية' : 'École Agréée par l’État n° 2139'}
-                  </span>
-                </div>
+              {/* Eyebrow */}
+              <motion.span 
+                variants={itemVariants} 
+                className="text-luxury-gold uppercase font-bold text-xs tracking-widest block text-center lg:text-left"
+              >
+                {isRtl ? 'مدرسة تكوين مهني معتمدة' : 'École de Formation Professionnelle'}
+              </motion.span>
 
-                <div 
-                  className="flex items-center gap-1.5 bg-[#FFF9EB] text-amber-600 border border-amber-500/25 py-1.5 px-3.5 rounded-full w-fit text-[11px] font-bold uppercase tracking-wider shadow-sm animate-fade-in"
-                >
-                  <Sparkles className="w-3.5 h-3.5 shrink-0 text-amber-500" />
-                  <span>
-                    {isRtl ? 'الدفع بالتقسيط متاح' : 'Paiement par tranches autorisé'}
-                  </span>
-                </div>
-              </motion.div>
-
-              {/* Headline */}
+              {/* Main Heading (56px size, serif typography) */}
               <motion.h1 
                 variants={itemVariants}
                 id="hero-headline" 
-                className="text-3xl sm:text-5xl md:text-[54px] leading-tight font-serif font-bold text-navy tracking-tight"
+                className="text-3xl sm:text-4xl lg:text-[56px] lg:leading-[1.12] font-serif font-bold text-luxury-navy tracking-tight text-center lg:text-left"
               >
                 {isRtl ? (
                   <>
-                    ابنِ مستقبلك المميز في <span className="highlight-drawn text-navy">فنون الطهي</span> المرموقة، الحلويات، والفندقة.
+                    شكلوا مستقبلكم في <span className="highlight-drawn text-luxury-navy">الفندقة</span>، فن الطهي ومهن السياحة.
                   </>
                 ) : (
                   <>
-                    Bâtissez votre carrière d’exception dans la <span className="highlight-drawn text-navy">gastronomie</span> et l’hôtellerie.
+                    Formez votre avenir dans l'hôtellerie, la <span className="highlight-drawn text-luxury-navy">gastronomie</span> et les métiers du tourisme.
                   </>
                 )}
               </motion.h1>
 
-              {/* Subheadline */}
+              {/* Paragraph Description */}
               <motion.p 
                 variants={itemVariants}
                 id="hero-subheadline" 
-                className="text-sm sm:text-base md:text-lg text-slate leading-relaxed font-sans max-w-2xl mx-auto lg:mx-0"
+                className="text-sm sm:text-base text-luxury-slate font-light leading-relaxed text-center lg:text-left max-w-xl mx-auto lg:mx-0"
               >
                 {isRtl 
-                  ? 'مدرسة إيلياد (بجاية) تقدم لك شهادات دولة موثقة وتكوينات تطبيقية 100% داخل ورشات عمل وقاعات تدريب فندقية مجهزة بأعلى المعايير.'
-                  : 'École ILIADE est un institut de formation agréé par l’État à Béjaïa, spécialisé dans les carrières de la cuisine, de la pâtisserie de prestige et du management hôtelier.'}
+                  ? 'ترافقكم مدرسة إيلياد بتكوينات متميزة معتمدة من طرف الدولة، تجمع بين الصرامة الأكاديمية والتدريب التطبيقي في الورشات.'
+                  : "L'École Iliade vous accompagne avec des formations d'excellence homologuées par l'État, alliant rigueur académique et immersion pratique en ateliers."}
               </motion.p>
 
-              {/* Quick Contacts Header Panel */}
-              <motion.div 
-                variants={itemVariants}
-                className="flex items-center justify-center lg:justify-start gap-4 p-3 bg-white/80 backdrop-blur-md rounded-xl border border-slate-200/40 w-fit mx-auto lg:mx-0 text-xs font-semibold text-navy shadow-sm animate-fade-in"
-              >
-                <span className="flex items-center gap-1.5 text-[#00A88F] font-bold font-mono">
-                  <Phone className="w-4 h-4 text-navy shrink-0" />
-                  <span>0542 890703</span>
-                </span>
-                <span className="text-slate-300">|</span>
-                <span className="flex items-center gap-1.5 font-mono">0697 648980</span>
-                <span className="text-slate-300">|</span>
-                <span className="flex items-center gap-1.5 text-slate-500 font-normal">{isRtl ? 'بجاية، الجزائر' : 'Edimco, Béjaïa'}</span>
-              </motion.div>
-
-              {/* CTA Buttons */}
+              {/* CTA Buttons (Primary & Secondary) */}
               <motion.div 
                 variants={itemVariants}
                 id="hero-ctas" 
-                className="flex flex-col items-center lg:items-start gap-4 mt-2"
+                className="flex flex-col sm:flex-row items-center gap-4 justify-center lg:justify-start w-full mt-2"
               >
                 <motion.button
                   whileHover={{ scale: 1.03 }}
@@ -211,137 +215,174 @@ export default function HomeView({ language, setCurrentScreen, setSelectedFormat
                   transition={{ type: "spring", stiffness: 400, damping: 15 }}
                   id="hero-primary-cta"
                   onClick={() => {
-                    setCurrentScreen('admission');
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                  }}
-                  className="w-full sm:w-auto py-4 px-10 bg-[#00A88F] hover:bg-[#00947e] text-white text-xs font-bold tracking-widest uppercase transition-all duration-300 rounded-full shadow-lg cursor-pointer"
-                >
-                  {isRtl ? 'إنضم إلينا الآن — الموسم الجديد' : 'S’inscrire pour 2025/2026'}
-                </motion.button>
-                
-                <button
-                  id="hero-secondary-cta-text"
-                  onClick={() => {
                     setCurrentScreen('formations');
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
-                  className="text-xs sm:text-sm font-medium transition-all duration-300 mt-2 hover:underline cursor-pointer flex items-center gap-1 group text-center lg:text-left"
+                  className="w-full sm:w-auto py-3.5 px-8 bg-luxury-gold hover:bg-luxury-gold-hover text-white text-xs font-bold tracking-widest uppercase transition-all duration-300 rounded-full shadow-lg cursor-pointer text-center"
                 >
-                  {isRtl ? (
-                    <span>
-                      <span className="text-[#00A88F] font-bold">اكتشف كل التخصصات</span>
-                      <span className="text-slate-500">، من أجل مستقبل مهني باهر.</span>
-                    </span>
-                  ) : (
-                    <span>
-                      <span className="text-[#00A88F] font-bold">Découvrir nos formations</span>
-                      <span className="text-slate-500">, pour un avenir professionnel brillant.</span>
-                    </span>
-                  )}
-                  {isRtl ? (
-                    <ArrowLeft className="w-3.5 h-3.5 inline text-[#00A88F] group-hover:-translate-x-1 transition-transform" />
-                  ) : (
-                    <ArrowRight className="w-3.5 h-3.5 inline text-[#00A88F] group-hover:translate-x-1 transition-transform" />
-                  )}
-                </button>
+                  {isRtl ? 'اكتشفوا التكوينات' : 'Découvrir les formations'}
+                </motion.button>
+                
+                <motion.button
+                  whileHover={{ scale: 1.03 }}
+                  whileTap={{ scale: 0.98 }}
+                  transition={{ type: "spring", stiffness: 400, damping: 15 }}
+                  id="hero-secondary-cta"
+                  onClick={() => {
+                    setCurrentScreen('admission');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  className="w-full sm:w-auto py-3.5 px-8 border border-luxury-navy/20 hover:border-luxury-navy hover:bg-luxury-navy/5 text-luxury-navy text-xs font-bold tracking-widest uppercase transition-all duration-300 rounded-full cursor-pointer text-center"
+                >
+                  {isRtl ? 'طلب معلومات' : 'Demander des informations'}
+                </motion.button>
               </motion.div>
 
-              {/* Real Academic Metrics banner */}
+              {/* Three Inline Trust Badges */}
               <motion.div 
                 variants={itemVariants}
-                className="grid grid-cols-3 gap-4 pt-6 border-t border-slate-200/80 text-left mt-4"
+                className="flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-3 pt-6 border-t border-slate-200/60 mt-4 w-full"
               >
-                <div>
-                  <p className="text-2xl md:text-3xl font-bold font-serif text-navy">100%</p>
-                  <p className="text-xs text-slate font-medium">{isRtl ? 'دروس تطبيقية بالكامل' : 'Pratique & Ateliers'}</p>
+                <div className="flex items-center gap-2 text-xs text-luxury-slate font-medium">
+                  <CheckCircle2 className="w-4 h-4 text-luxury-gold shrink-0" />
+                  <span>{isRtl ? 'مؤسسة معتمدة من الدولة' : "Établissement agréé par l'État"}</span>
                 </div>
-                <div>
-                  <p className="text-2xl md:text-3xl font-bold font-serif text-[#00A88F]">2,000 DA</p>
-                  <p className="text-xs text-slate font-medium">{isRtl ? 'حقوق التسجيل المعتمدة' : 'Frais de dossier'}</p>
+                <div className="flex items-center gap-2 text-xs text-luxury-slate font-medium">
+                  <CheckCircle2 className="w-4 h-4 text-luxury-gold shrink-0" />
+                  <span>{isRtl ? 'شهادات معترف بها ومعتمدة' : 'Diplômes reconnus & homologués'}</span>
                 </div>
-                <div>
-                  <p className="text-2xl md:text-3xl font-bold font-serif text-navy">+1,200</p>
-                  <p className="text-xs text-slate font-medium">{isRtl ? 'طالب مؤهل ناجح' : 'Chefs et hôtes diplômés'}</p>
+                <div className="flex items-center gap-2 text-xs text-luxury-slate font-medium">
+                  <CheckCircle2 className="w-4 h-4 text-luxury-gold shrink-0" />
+                  <span>{isRtl ? '92% نسبة الإدماج المهني' : "92% d'insertion professionnelle"}</span>
                 </div>
               </motion.div>
 
             </div>
 
-            {/* Right Side: Visual student + circles layout */}
-            <div className="lg:col-span-5 relative mt-12 lg:mt-0 flex justify-center items-center">
+            {/* Right Side Column (55% on desktop: lg:col-span-7) */}
+            <div className="lg:col-span-7 relative mt-16 lg:mt-0 flex justify-center items-center overflow-visible w-full select-none">
               
-              {/* Upstudy-style abstract orange/yellow striped circles and vector shapes behind image framer */}
-              {/* Yellow/Orange striped circle */}
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[85%] h-[85%] sm:w-[95%] sm:h-[95%] pointer-events-none z-0">
-                <svg viewBox="0 0 100 100" className="w-full h-full opacity-60 animate-pulse">
-                  <defs>
-                    <pattern id="diagonal-stripes" width="10" height="10" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
-                      <line x1="0" y1="0" x2="0" y2="10" stroke="#FFBC42" strokeWidth="2.5" />
-                    </pattern>
-                    <mask id="circle-mask">
-                      <circle cx="50" cy="50" r="45" fill="white" />
-                    </mask>
-                  </defs>
-                  <circle cx="50" cy="50" r="45" fill="#FFF8EE" />
-                  <circle cx="50" cy="50" r="40" fill="url(#diagonal-stripes)" mask="url(#circle-mask)" />
-                </svg>
-              </div>
+              {/* DESKTOP VIEW: Floating overlapping mosaic (hidden on mobile) */}
+              <div className="hidden lg:block relative w-full max-w-[620px] h-[580px] overflow-visible">
+                {/* 4-Pointed Stars (Decorative Vectors) */}
+                <StarIcon className="absolute top-[35px] left-[-20px] text-luxury-gold/45 w-6 h-6 animate-pulse z-20" />
+                <StarIcon className="absolute top-[20px] right-[40px] text-luxury-gold/45 w-5 h-5 animate-pulse z-20" />
+                <StarIcon className="absolute bottom-[100px] left-[-30px] text-luxury-gold/45 w-6 h-6 animate-pulse z-20" />
+                <StarIcon className="absolute bottom-[30px] right-[-20px] text-luxury-gold/45 w-5.5 h-5.5 animate-pulse z-20" />
+                
+                {/* Floating Circular Badge: EXCELLENCE IN EVERY DETAIL */}
+                <div className="absolute top-[-25px] left-[50%] -translate-x-1/2 w-24 h-24 z-30 bg-luxury-ivory rounded-full border border-luxury-gold/45 shadow-lg flex items-center justify-center pointer-events-none">
+                  {/* Circular Text SVG */}
+                  <svg viewBox="0 0 100 100" className="w-full h-full absolute inset-0 animate-spin-slow">
+                    <path id="badgePath" d="M 50, 50 m -36, 0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0" fill="none" />
+                    <text className="text-[7.4px] font-extrabold fill-luxury-navy tracking-[0.1em] uppercase font-sans">
+                      <textPath href="#badgePath" startOffset="0%">
+                        EXCELLENCE • IN EVERY DETAIL •
+                      </textPath>
+                    </text>
+                  </svg>
+                  {/* Center Olive leaves */}
+                  <span className="text-luxury-gold text-lg relative z-10">🌿</span>
+                </div>
 
-              {/* Dotted border circle */}
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[98%] h-[98%] pointer-events-none z-0">
-                <div className="w-full h-full rounded-full border-4 border-dashed border-teal-500/10 animate-spin-slow" />
-              </div>
-
-              {/* Decorative accent background blobs */}
-              <div className="absolute -top-12 -right-12 w-64 h-64 bg-teal-500/5 rounded-full blur-3xl z-0" />
-              <div className="absolute -bottom-12 -left-12 w-64 h-64 bg-amber-500/5 rounded-full blur-3xl z-0" />
-
-              {/* Solid cream background base wrapper */}
-              <div className="relative z-10 w-full max-w-[420px] mx-auto overflow-visible">
-                <img 
-                  src="https://images.unsplash.com/photo-1544717302-de2939b7ef71?auto=format&fit=crop&q=80&w=800" 
-                  alt="École ILIADE Hospitality and Gastronomy student" 
-                  className="w-full h-auto object-contain relative z-10 drop-shadow-xl"
-                />
-
-                {/* Overlapping student card in the middle-left of the image */}
-                <motion.div
-                  variants={floatAnimation(0.2)}
-                  animate="animate"
-                  className="absolute bottom-6 left-2 sm:-left-12 z-20 bg-white p-3.5 sm:p-6 rounded-3xl shadow-[0_15px_50px_-15px_rgba(0,0,0,0.15)] border border-slate-100 flex flex-col items-center justify-center text-center select-none w-[160px] sm:w-56 animate-fade-in"
-                >
-                  {/* Avatars */}
-                  <div className="flex -space-x-2.5 sm:-space-x-3 mb-3 sm:mb-4">
-                    <img className="w-6 h-6 sm:w-8 sm:h-8 rounded-full border-2 border-white object-cover shadow-sm" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=150" alt="Student" />
-                    <img className="w-6 h-6 sm:w-8 sm:h-8 rounded-full border-2 border-white object-cover shadow-sm" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=150" alt="Student" />
-                    <img className="w-6 h-6 sm:w-8 sm:h-8 rounded-full border-2 border-white object-cover shadow-sm" src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=150" alt="Student" />
-                    <img className="w-6 h-6 sm:w-8 sm:h-8 rounded-full border-2 border-white object-cover shadow-sm" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=150" alt="Student" />
-                    <div className="w-6 h-6 sm:w-8 sm:h-8 rounded-full border-2 border-white bg-[#FD6B52] text-white text-[8px] sm:text-[9px] font-bold flex items-center justify-center shadow-sm">
-                      2K+
-                    </div>
+                {/* Card 1: Pâtisserie (Top-Left) */}
+                <div className="absolute top-0 left-[5%] w-[42%] aspect-[4/3] rounded-[20px] overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.06)] border border-navy/5 bg-slate-100 z-10 hover:scale-[1.03] hover:-translate-y-1 hover:z-25 transition-all duration-300 group">
+                  <img 
+                    src={heroCards[0].image} 
+                    alt={heroCards[0].title[language]} 
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute bottom-4 left-4 bg-luxury-navy/95 text-white text-[10px] font-bold tracking-widest px-4 py-1.5 rounded-lg border border-white/10 uppercase select-none z-20">
+                    {language === 'ar' ? heroCards[0].title.ar : heroCards[0].title.fr}
                   </div>
+                </div>
 
-                  <p className="text-lg sm:text-2xl font-bold font-sans text-navy tracking-tight">
-                    {isRtl ? '+١,٢٠٠' : '+1,200'}
-                  </p>
-                  <p className="text-[9px] sm:text-[10px] text-slate-500 font-semibold uppercase tracking-wider mt-0.5 sm:mt-1">
-                    {isRtl ? 'خريج مدمج مهنياً' : 'Lauréats Placées'}
-                  </p>
-                </motion.div>
+                {/* Card 2: Hôtellerie (Top-Right) */}
+                <div className="absolute top-[40px] right-[5%] w-[40%] aspect-[4/3] rounded-[20px] overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.06)] border border-navy/5 bg-slate-100 z-10 hover:scale-[1.03] hover:-translate-y-1 hover:z-25 transition-all duration-300 group">
+                  <img 
+                    src={heroCards[1].image} 
+                    alt={heroCards[1].title[language]} 
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute bottom-4 left-4 bg-luxury-navy/95 text-white text-[10px] font-bold tracking-widest px-4 py-1.5 rounded-lg border border-white/10 uppercase select-none z-20">
+                    {language === 'ar' ? heroCards[1].title.ar : heroCards[1].title.fr}
+                  </div>
+                </div>
 
-                {/* Circular Golden State Certification stamp (Floating, Top-Right) */}
-                <motion.div
-                  variants={floatAnimation(0.6)}
-                  animate="animate"
-                  className="absolute top-4 right-2 sm:right-4 z-20 bg-white/95 backdrop-blur-md rounded-full shadow-lg border border-amber-300 p-3 w-16 h-16 sm:w-20 sm:h-20 flex flex-col items-center justify-center text-center select-none"
-                >
-                  <span className="text-[6.5px] sm:text-[7.5px] font-bold text-navy uppercase tracking-widest">{isRtl ? 'إعتماد دولة' : 'Agréé'}</span>
-                  <div className="w-6 sm:w-8 h-px bg-amber-400 my-0.5"></div>
-                  <span className="text-[6.5px] sm:text-[7.5px] text-amber-800 font-semibold">{isRtl ? 'الأصلي' : 'N° 2139'}</span>
-                </motion.div>
+                {/* Card 3: Gastronomie (Middle-Left) */}
+                <div className="absolute top-[180px] left-0 w-[42%] aspect-[4/3] rounded-[20px] overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.06)] border border-navy/5 bg-slate-100 z-10 hover:scale-[1.03] hover:-translate-y-1 hover:z-25 transition-all duration-300 group">
+                  <img 
+                    src={heroCards[2].image} 
+                    alt={heroCards[2].title[language]} 
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute bottom-4 left-4 bg-luxury-navy/95 text-white text-[10px] font-bold tracking-widest px-4 py-1.5 rounded-lg border border-white/10 uppercase select-none z-20">
+                    {language === 'ar' ? heroCards[2].title.ar : heroCards[2].title.fr}
+                  </div>
+                </div>
+
+                {/* Card 4: Cuisine (Middle-Right) */}
+                <div className="absolute top-[220px] right-[2%] w-[44%] aspect-[4/3] rounded-[20px] overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.06)] border border-navy/5 bg-slate-100 z-10 hover:scale-[1.03] hover:-translate-y-1 hover:z-25 transition-all duration-300 group">
+                  <img 
+                    src={heroCards[3].image} 
+                    alt={heroCards[3].title[language]} 
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute bottom-4 left-4 bg-luxury-navy/95 text-white text-[10px] font-bold tracking-widest px-4 py-1.5 rounded-lg border border-white/10 uppercase select-none z-20">
+                    {language === 'ar' ? heroCards[3].title.ar : heroCards[3].title.fr}
+                  </div>
+                </div>
+
+                {/* Card 5: Tourisme (Bottom-Center) */}
+                <div className="absolute top-[360px] left-[25%] w-[46%] aspect-[4/3] rounded-[20px] overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.06)] border border-navy/5 bg-slate-100 z-20 hover:scale-[1.03] hover:-translate-y-1 hover:z-25 transition-all duration-300 group">
+                  <img 
+                    src={heroCards[4].image} 
+                    alt={heroCards[4].title[language]} 
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute bottom-4 left-4 bg-luxury-navy/95 text-white text-[10px] font-bold tracking-widest px-4 py-1.5 rounded-lg border border-white/10 uppercase select-none z-20">
+                    {language === 'ar' ? heroCards[4].title.ar : heroCards[4].title.fr}
+                  </div>
+                </div>
               </div>
-            </div>
 
+              {/* MOBILE VIEW: Horizontal scrollable snap-carousel (hidden on desktop) */}
+              <div className="lg:hidden w-full flex flex-col gap-4">
+                <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 scrollbar-none pb-4 px-4 w-full">
+                  {heroCards.map((card, idx) => (
+                    <div 
+                      key={card.id}
+                      className="snap-center shrink-0 w-[280px] aspect-[4/3] rounded-[20px] overflow-hidden relative shadow-[0_8px_24px_rgba(0,0,0,0.08)] border border-navy/5 bg-slate-100"
+                    >
+                      <img 
+                        src={card.image} 
+                        alt={card.title[language]} 
+                        className="w-full h-full object-cover"
+                      />
+                      <div className="absolute bottom-3 left-3 bg-luxury-navy/95 text-white text-[9px] font-bold tracking-widest px-3 py-1 rounded-md border border-white/10 uppercase select-none z-20">
+                        {language === 'ar' ? card.title.ar : card.title.fr}
+                      </div>
+                      
+                      {/* Floating Indicator for touch friendliness */}
+                      <div className="absolute top-3 right-3 bg-white/80 backdrop-blur-sm px-2 py-0.5 rounded text-[8px] font-bold text-luxury-navy tracking-wider uppercase">
+                        {idx + 1} / 5
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                
+                {/* Horizontal Swipe Indicator Dots */}
+                <div className="flex justify-center gap-1.5 mt-1">
+                  {heroCards.map((_, idx) => (
+                    <div 
+                      key={idx} 
+                      className="w-1.5 h-1.5 rounded-full bg-luxury-navy/20"
+                    />
+                  ))}
+                </div>
+              </div>
+
+            </div>
           </div>
         </motion.div>
 

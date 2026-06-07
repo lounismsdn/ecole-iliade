@@ -7,8 +7,14 @@
   --color-gold-hover: #00907A;
   --color-ivory: #F8FBFA;
   --color-slate: #5A6578;
+
+  --color-luxury-navy: #0F1B33;
+  --color-luxury-gold: #D4A43A;
+  --color-luxury-gold-hover: #C5932B;
+  --color-luxury-ivory: #F8F6F0;
+  --color-luxury-slate: #5B6470;
   
-  --font-serif: "Outfit", system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
   --font-sans: "Outfit", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", monospace;
   
