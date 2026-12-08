@@ -1,0 +1,1083 @@
+[
+  {
+    "slug": "cap-cuisine-hoteliere",
+    "order": 1,
+    "track": "diplomante",
+    "family": "cuisine",
+    "title": {
+      "fr": "CAP Cuisine hôtelière",
+      "ar": "شهادة الكفاءة: الطبخ الفندقي"
+    },
+    "shortTitle": {
+      "fr": "CAP Cuisine hôtelière",
+      "ar": "الطبخ الفندقي"
+    },
+    "summary": {
+      "fr": "Apprenez les techniques professionnelles de cuisine moderne et traditionnelle.",
+      "ar": "تعلم التقنيات الاحترافية للطبخ العصري والتقليدي في أرقى المطابخ."
+    },
+    "duration": {
+      "fr": "12 mois + stage",
+      "ar": "12 شهراً + تربص تطبيقي"
+    },
+    "durationWeeks": 51.6,
+    "certification": {
+      "fr": "Diplôme d'État (CAP)",
+      "ar": "شهادة الكفاءة المهنية (CAP) معترف بها من الدولة"
+    },
+    "overview": {
+      "fr": "La formation CAP Cuisine Hôtelière permet aux étudiants d’acquérir les compétences essentielles pour travailler dans le domaine de la restauration professionnelle.",
+      "ar": "تتيح شهادة الكفاءة المهنية في الطبخ الفندقي للطلاب اكتساب المهارات الأساسية للعمل في مجال المطاعم والمطبخ الاحترافي."
+    },
+    "objectives": {
+      "fr": [
+        "Maîtriser les techniques culinaires de base et avancées.",
+        "Comprendre et appliquer rigoureusement les normes d’hygiène et de sécurité alimentaire (HACCP).",
+        "Développer le sens de l’organisation, la discipline et la rapidité en cuisine.",
+        "Préparer de manière autonome des plats professionnels de haute qualité."
+      ],
+      "ar": [
+        "التحكم الكامل في تقنيات الطبخ والطهي الأساسية والمتقدمة.",
+        "فهم وتطبيق معايير النظافة والسلامة الغذائية بكل صرامة.",
+        "تطوير مهارات التنظيم والسرعة والانضباط داخل المطبخ الاحترافي.",
+        "تحضير وتقديم أطباق راقية بمستويات احترافية عالية بشكل مستقل."
+      ]
+    },
+    "modules": {
+      "fr": [
+        "Techniques de base (Découpages, fonds, liaisons)",
+        "Cuisine traditionnelle de terroir",
+        "Cuisine moderne et gastronomique internationale",
+        "Hygiène et sécurité alimentaire",
+        "Gestion, économie de matière et gestion des stocks",
+        "Stage pratique en établissement hôtelier de renom"
+      ],
+      "ar": [
+        "التقنيات والمبادئ الأساسية (طرق التقطيع، الأسس والصلصات)",
+        "الطبخ التقليدي والمحلي الأصيل",
+        "الطبخ العصري والعالمي الفاخر",
+        "قواعد النظافة والصحة والسلامة الغذائية",
+        "تسيير المطبخ وإدارة المخزون والمواد الأولية",
+        "تربص تطبيقي ميداني في مؤسسات فندقية كبرى"
+      ]
+    },
+    "requirements": {
+      "fr": [
+        "Niveau scolaire minimum requis.",
+        "Motivation, rigueur et sérieux.",
+        "Goût pour la gastronomie et bonne condition physique."
+      ],
+      "ar": [
+        "المستوى الدراسي الأدنى المطلوب للالتحاق.",
+        "الشغف، الجدية والالتزام والانضباط.",
+        "الاستعداد البدني والاهتمام بالفنون والذوق الجمالي."
+      ]
+    },
+    "careers": {
+      "fr": [
+        "Commis de cuisine hôtelière",
+        "Chef de partie qualifié",
+        "Cuisinier dans la restauration moderne",
+        "Restaurateur indépendant / Entrepreneur culinaire",
+        "Emploi en Hôtel ou en Entreprise de restauration"
+      ],
+      "ar": [
+        "مساعد طباخ في الفنادق الكبرى",
+        "رئيس قسم المطبخ (Chef de partie)",
+        "طباخ محترف في مطاعم عصرية",
+        "إطلاق مشروع مطعم خاص / ريادة الأعمال الغذائية",
+        "العمل في المطارات، السفن السياحية، والشركات العالمية الكبرى"
+      ]
+    },
+    "image": {
+      "src": "/images/formations/cap-cuisine-hoteliere.png",
+      "credit": "Illustration — photo de l'école à venir"
+    }
+  },
+  {
+    "slug": "cap-patisserie",
+    "order": 2,
+    "track": "diplomante",
+    "family": "patisserie",
+    "title": {
+      "fr": "CAP Pâtisserie",
+      "ar": "شهادة الكفاءة: الحلويات"
+    },
+    "shortTitle": {
+      "fr": "CAP Pâtisserie",
+      "ar": "الحلويات"
+    },
+    "summary": {
+      "fr": "Développez vos compétences en pâtisserie occidentale et création artisanale.",
+      "ar": "طور مهاراتك الفنية في تحضير وتزيين الحلويات الغربية والشرقية الراقية."
+    },
+    "duration": {
+      "fr": "12 mois",
+      "ar": "12 شهراً"
+    },
+    "durationWeeks": 51.6,
+    "certification": {
+      "fr": "Diplôme d'État (CAP)",
+      "ar": "شهادة الكفاءة المهنية (CAP) معترف بها من الدولة"
+    },
+    "overview": {
+      "fr": "Le CAP Pâtisserie forme des professionnels hautement qualifiés maîtrisant les pâtes de base, les crèmes, l’entremets et les créations chocolatées d’excellence.",
+      "ar": "يؤهل تكوين الحلويات مهنيين متمكنين من تحضير مختلف العجائن الأساسية، الكريمات، المخبوزات والحلويات الراقية والديكور الإبداعي."
+    },
+    "objectives": {
+      "fr": [
+        "Maîtriser les pâtes de base (feuilletée, brisée, choux, levée)",
+        "Réaliser les crèmes classiques et modernes",
+        "Concevoir des entremets complexes et décors artistiques"
+      ],
+      "ar": [
+        "إتقان العجاين الأساسية (العجينة المورقة، الرغوية، الشو، المخبوزة)",
+        "تحضير وتركيب الكريمات الكلاسيكية والعصرية بكفاءة",
+        "تصميم كعكات المناسبات والديكور الفني الراقي للفنادق"
+      ]
+    },
+    "modules": {
+      "fr": [
+        "Technologie de la pâtisserie",
+        "Travail de la pâte et viennoiserie",
+        "Crémologie et montages",
+        "Règles sanitaires en labo",
+        "Stage pratique"
+      ],
+      "ar": [
+        "تكنولوجيا وصناعة الحلويات والمواد",
+        "فن العجائن وحلويات المخبز",
+        "تقنيات الكريمات والتركيب المعقد",
+        "المعايير الصحية الصارمة في مخابز الحلويات",
+        "فترة تربص ميداني"
+      ]
+    },
+    "requirements": {
+      "fr": [
+        "Niveau d’enseignement moyen ou de niveau équivalent",
+        "Minutie, passion créative et patience"
+      ],
+      "ar": [
+        "المستوى الدراسي المتوسط على الأقل للالتحاق",
+        "الدقة، الصبر، اللمسة الفنية والشغف بالألوان والأشكال"
+      ]
+    },
+    "careers": {
+      "fr": [
+        "Artisan Pâtissier",
+        "Chef de laboratoire en hôtel/restaurant",
+        "Ouvrir son propre atelier de pâtisserie événementielle"
+      ],
+      "ar": [
+        "صانع حلويات حرفي مستقل",
+        "رئيس مخبر حلويات في الفنادق الفاخرة",
+        "تأسيس مخبزة أو متجر حلويات خاص بالمناسبات"
+      ]
+    },
+    "image": {
+      "src": "/images/formations/cap-patisserie.png",
+      "credit": "Illustration — photo de l'école à venir"
+    }
+  },
+  {
+    "slug": "cap-reception",
+    "order": 3,
+    "track": "diplomante",
+    "family": "accueil",
+    "title": {
+      "fr": "CAP Réception hôtelière",
+      "ar": "شهادة الكفاءة: الاستقبال الفندقي"
+    },
+    "shortTitle": {
+      "fr": "CAP Réception hôtelière",
+      "ar": "الاستقبال الفندقي"
+    },
+    "summary": {
+      "fr": "Maîtrisez l’accueil, la communication et la gestion des réservations.",
+      "ar": "أتقن مهارات التواصل، وفنون الاستقبال، وإدارة الحجوزات والعلاقات مع الزبائن."
+    },
+    "duration": {
+      "fr": "12 mois",
+      "ar": "12 شهراً"
+    },
+    "durationWeeks": 51.6,
+    "certification": {
+      "fr": "Diplôme d'État (CAP)",
+      "ar": "شهادة الكفاءة المهنية (CAP) معترف بها من الدولة"
+    },
+    "overview": {
+      "fr": "Le CAP Réception vous prépare à devenir le visage incontournable des hôtels de standing en maîtrisant les logiciels de gestion, la communication multilingue et l’approche client haut de gamme.",
+      "ar": "يعدك تخصص الاستقبال لتكون الواجهة الأساسية لأرقى الفنادق من خلال إتقان برمجيات الحجز، تسيير الغرف، والتواصل الفعال بلغات متعددة."
+    },
+    "objectives": {
+      "fr": [
+        "Assurer l’accueil physique et téléphonique des clients",
+        "Gérer le planning des réservations et les caisses de réception",
+        "Résoudre les réclamations clients de façon professionnelle"
+      ],
+      "ar": [
+        "ضمان الاستقبال والتواصل المثالي الهاتفي والمباشر للنزلاء",
+        "تسيير ومراقبة حجوزات الغرف والإسكان وحسابات الاستقبال",
+        "حل الإشكاليات وحل شكاوي العملاء بمرونة ومهنية راقية"
+      ]
+    },
+    "modules": {
+      "fr": [
+        "Techniques d’accueil et de conciergerie",
+        "Logiciels de gestion hôtelière (PMS)",
+        "Anglais et Français professionnels hôteliers",
+        "Facturation et encaissement",
+        "Stage pratique"
+      ],
+      "ar": [
+        "تقنيات الاستقبال والاتصال وخدمة العملاء",
+        "استخدام برمجيات تسيير الفنادق الرقمية الحديثة",
+        "اللغة الإنجليزية والفرنسية المخصصة للفندقة",
+        "نظم الفوترة والاستخلاص والصيرفة اليومية",
+        "المعايير الأمنية وتربص تطبيقي"
+      ]
+    },
+    "requirements": {
+      "fr": [
+        "Niveau d’enseignement secondaire souhaité",
+        "Présentation irréprochable et aisance verbale",
+        "Notions de base en langues étrangères"
+      ],
+      "ar": [
+        "يفضل مستوى دراسي ثانوي",
+        "حسن المظهر واللباقة اللفظية العالية",
+        "مبادئ أساسية في اللغات الأجنبية"
+      ]
+    },
+    "careers": {
+      "fr": [
+        "Réceptionniste d’Hôtel",
+        "Night Auditor",
+        "Agent d’accueil touristique ou en conciergerie"
+      ],
+      "ar": [
+        "موظف استقبال في فندق مصنف",
+        "مراقب جودة الحجوزات وجناح الاستقبال",
+        "عون استقبال وترحيب في المطارات، الشركات الكبرى والمؤسسات السياحية"
+      ]
+    },
+    "image": {
+      "src": "/images/formations/cap-reception.png",
+      "credit": "Illustration — photo de l'école à venir"
+    }
+  },
+  {
+    "slug": "chef-de-rang",
+    "order": 4,
+    "track": "qualifiante",
+    "family": "accueil",
+    "title": {
+      "fr": "Chef de Rang",
+      "ar": "رئيس صف (سيرفيس)"
+    },
+    "shortTitle": {
+      "fr": "Chef de rang",
+      "ar": "رئيس صف"
+    },
+    "summary": {
+      "fr": "Formation pratique pour les métiers du service de table et du service haut de gamme.",
+      "ar": "تكوين تأهيلي وتطبيقي لاحتراف فنون الخدمة وقيادة خدمة الموائد في المطاعم المصنفة."
+    },
+    "duration": {
+      "fr": "3 mois",
+      "ar": "3 أشهر"
+    },
+    "durationWeeks": 13,
+    "certification": {
+      "fr": "Certificat de formation professionnelle",
+      "ar": "شهادة تكوين مهني"
+    },
+    "overview": {
+      "fr": "Devenez le pivot d’une salle de restaurant. Le Chef de Rang gère sa zone, dresse les tables de prestige, conseille sur la carte et supervise le bon déroulé du service.",
+      "ar": "كن العمود الفقري في صالة المطعم وخدمة الزوار. يدير رئيس الصف منطقته، يحضر الموائد الراقية، يقدم النصائح حول قائمة الطعام ويشرف على الخدمة."
+    },
+    "objectives": {
+      "fr": [
+        "Maîtriser les types de services (à la française, à l’anglaise, à l’assiette)",
+        "Dresser une table selon les standards de la gastronomie",
+        "Coordonner les équipes de serveurs et communiquer avec la cuisine"
+      ],
+      "ar": [
+        "إتقان مختلف أنواع الخدمة (الفرنسية، الإنجليزية، الخدمة بالطبق)",
+        "تحضير وتهيئة موائد الطعام الفاخرة وفق البروتوكول العالمي",
+        "تنسيق جهود أعوان الخدمة والاتصال السريع مع المطبخ"
+      ]
+    },
+    "modules": {
+      "fr": [
+        "Gastronomie et connaissance des mets",
+        "Mise en place de la salle",
+        "Techniques de découpage et de service de prestige",
+        "Relationnel client et ventes"
+      ],
+      "ar": [
+        "معرفة الأطباق وثقافة تذوق الطعام الفاخر",
+        "إعداد وصناعة هيبة صالة الطعام والموائد",
+        "تقنيات التقطيع الاحترافي وتقديم الأنساق الراقية",
+        "إدارة العلاقة مع العملاء والبيع الإقناعي للقائمة"
+      ]
+    },
+    "requirements": {
+      "fr": [
+        "Esprit d’équipe, grande politesse et résistance physique.",
+        "Sens de l’observation et attitude distinguée."
+      ],
+      "ar": [
+        "حب العمل الجماعي، اللباقة التامة، والقدرة على التدفق الحركي.",
+        "دقة الملاحظة والمظهر المتميز الدائم."
+      ]
+    },
+    "careers": {
+      "fr": [
+        "Chef de rang en restaurant gastronomique",
+        "Maître d’hôtel adjoint",
+        "Superviseur de banquet / Traiteur événementiel"
+      ],
+      "ar": [
+        "رئيس صف في مطعم راق ومصنف",
+        "مساعد مدير صالة الفندق (Maître d’hôtel)",
+        "مشرف الخدمة والحفلات والمناسبات الكبرى"
+      ]
+    },
+    "image": {
+      "src": "/images/formations/chef-de-rang.png",
+      "credit": "Illustration — photo de l'école à venir"
+    }
+  },
+  {
+    "slug": "pizzaiolo",
+    "order": 5,
+    "track": "qualifiante",
+    "family": "cuisine",
+    "title": {
+      "fr": "Pizzaiolo professionnel",
+      "ar": "صانع بيتزا محترف"
+    },
+    "shortTitle": {
+      "fr": "Pizzaiolo",
+      "ar": "صانع بيتزا"
+    },
+    "summary": {
+      "fr": "Apprentissage des techniques de préparation professionnelles de la pizza italienne.",
+      "ar": "تعلم فنون تحضير عجينة وسلسلة صلصات وطهي البيتزا الإيطالية بالمعايير العالمية."
+    },
+    "duration": {
+      "fr": "1 mois et demi",
+      "ar": "شهر ونصف"
+    },
+    "durationWeeks": 6.5,
+    "certification": {
+      "fr": "Certificat de qualification",
+      "ar": "شهادة تأهيل مهني"
+    },
+    "overview": {
+      "fr": "Une spécialisation très demandée en Algérie et partout dans le monde. Apprenez le secret des empâtements, la maturation à froid, la sélection des produits et l’utilisation des fours à bois ou électriques.",
+      "ar": "تخصص ذو طلب قياسي وواسع جداً. تفاصيل الدقيق، العجن والترطيب، ميكانيزمات التخمير البارد، كيفية اختيار المكونات والتحكم في درجة حرارة الأفران."
+    },
+    "objectives": {
+      "fr": [
+        "Faire une pâte à pizza napolitaine ou romaine d’exception",
+        "Gérer le façonnage manuel (sans rouleau)",
+        "Maîtriser la cuisson parfaite à haute température"
+      ],
+      "ar": [
+        "تحضير عجين بيتزا نابوليتان وروما الفائقة",
+        "طرق الفرد والفتح اليدوي بالهواء دون الضغط على الأطراف",
+        "التحكم الأمثل في طهي البيتزا داخل أفران تصل حرارتها لـ 450 درجة"
+      ]
+    },
+    "modules": {
+      "fr": [
+        "Ingrédients, microbiologie et farinométrie",
+        "Processus de pétrissage et fermentation",
+        "Façonnage, étalage et garniture équilibrée",
+        "Pratique intense sur four professionnel"
+      ],
+      "ar": [
+        "دراسة المكونات، الخمائر وعلم نسبة رطوبة الطحين",
+        "هندسة العجن والتخمير والإنضاج البارد",
+        "تقنيات فتح وتدوير العجين، كيفية وضع الصلصة والمكونات بالتوازن",
+        "تدريب مكثف على الأفران المحترفة"
+      ]
+    },
+    "requirements": {
+      "fr": [
+        "Aucun diplôme préalable nécessaire.",
+        "Sérieux et goût pour le travail manuel et l’organisation."
+      ],
+      "ar": [
+        "لا يشترط أي شهادة أو مستوى دراسي مسبق.",
+        "الجدية التامة وحب العمل اليدوي ومواجهة الضغط الحركي."
+      ]
+    },
+    "careers": {
+      "fr": [
+        "Artisan Pizzaiolo indépendant",
+        "Chef pizzaiolo en pizzeria spécialisée",
+        "Chef de stand ou de camion-pizza mobile"
+      ],
+      "ar": [
+        "إطلاق محل بيتزا خاص مبتكر وناجح",
+        "شيف صانع بيتزا في مطاعم ومحلات متخصصة",
+        "العمل في المطاعم السياحية والفنادق الفخمة"
+      ]
+    },
+    "image": {
+      "src": "/images/formations/pizzaiolo.png",
+      "credit": "Illustration — photo de l'école à venir"
+    }
+  },
+  {
+    "slug": "viennoiserie",
+    "order": 6,
+    "track": "qualifiante",
+    "family": "patisserie",
+    "title": {
+      "fr": "Viennoiserie et boulangerie fine",
+      "ar": "صناعة الكرواسون والمعجنات"
+    },
+    "shortTitle": {
+      "fr": "Viennoiserie",
+      "ar": "المعجنات المورقة"
+    },
+    "summary": {
+      "fr": "Spécialisation en produits de boulangerie fine, croissants et brioches levées.",
+      "ar": "تكوين دقيق لإنتاج الكرواسون، الباريوش، الفطائر وتطبيقات التوريق الرائعة."
+    },
+    "duration": {
+      "fr": "2 mois",
+      "ar": "شهران"
+    },
+    "durationWeeks": 8.6,
+    "certification": {
+      "fr": "Certificat de spécialisation",
+      "ar": "شهادة تخصص"
+    },
+    "overview": {
+      "fr": "Une discipline charnière de la boulangerie haut de gamme. Apprenez à réaliser le véritable croissant à la française, les pains au chocolat feuilletés croustillants et les brioches moelleuses.",
+      "ar": "نقطة التحول في عالم المعجنات والمخبوزات الفاخرة. تعلم صناعة الكرواسون الفرنسي الأصيل، خبز الشوكولاتة المقرمش والمطاطي، والبريوش الهش بحشوات مبتكرة."
+    },
+    "objectives": {
+      "fr": [
+        "Comprendre les mécanismes de fermentation (levain actif, levure)",
+        "Maitriser le feuilletage et le tourage du beurre de feuilletage",
+        "Cuisson et glaçage professionnel"
+      ],
+      "ar": [
+        "فهم هندسة وميكانيزمات التخمير والتحكم في الرطوبة والحرارة",
+        "إتقان عمليات التوريق المزدوج والفرد مع الزبدة الاحترافية",
+        "تقنيات الطهي المناسب واللمعان والمظهر الذهبي الخارجي"
+      ]
+    },
+    "modules": {
+      "fr": [
+        "Sélection des farines et beurres techniques",
+        "Pétrissage et pointage de la pâte levée feuilletée (PLF)",
+        "Techniques de façonnage traditionnel et moderne",
+        "Gestion de la pousse et conduite de cuisson"
+      ],
+      "ar": [
+        "اختيار الطحين المخصص، والزبدة الفنية المناسبة للتوريق",
+        "العجن والتقطيع والتحضير الأولي للعجينة المورقة المخمرة",
+        "تقنيات التشكيل اليدوي للكرواسون الدائري، الكلاسيكي والحديث",
+        "برمجة الفرن ودرجة الرطوبة والطهي السليم"
+      ]
+    },
+    "requirements": {
+      "fr": [
+        "Être passionné de boulangerie ou avoir des notions en cuisine/pâtisserie."
+      ],
+      "ar": [
+        "الشغف بالمخبوزات، أو امتلاك معرفة ومبادئ أولية في الطبخ والحلويات."
+      ]
+    },
+    "careers": {
+      "fr": [
+        "Artisan Viennois qualifié",
+        "Chef tourier en boulangerie-pâtisserie",
+        "Ouvrir son propre salon de thé et de viennoiserie"
+      ],
+      "ar": [
+        "حرفي معجنات ممتاز ومؤهل",
+        "مسؤول توريق وعجين (Chef tourier) في كبرى المحلات",
+        "إنشاء قاعة شاي مخبز راقية ومميزة"
+      ]
+    },
+    "image": {
+      "src": "/images/formations/viennoiserie.png",
+      "credit": "Illustration — photo de l'école à venir"
+    }
+  },
+  {
+    "slug": "chocolaterie",
+    "order": 7,
+    "track": "qualifiante",
+    "family": "patisserie",
+    "title": {
+      "fr": "Chocolaterie et confiserie",
+      "ar": "شوكولاتيي: فن الشوكولاته والحلويات"
+    },
+    "shortTitle": {
+      "fr": "Chocolaterie",
+      "ar": "الشوكولاتة"
+    },
+    "summary": {
+      "fr": "Initiation et perfectionnement dans le travail du chocolat, tempérage et bonbons.",
+      "ar": "التحكم والتألق في صهر، تبريد، قولبة وصناعة الشوكولاتة الفاخرة والعلب التذكارية."
+    },
+    "duration": {
+      "fr": "3 semaines",
+      "ar": "3 أسابيع"
+    },
+    "durationWeeks": 3,
+    "certification": {
+      "fr": "Attestation de formation pratique",
+      "ar": "شهادة تكوين تطبيقي"
+    },
+    "overview": {
+      "fr": "Découvrez la noblesse du cacao. Apprenez le tempérage par tablage, réalisez vos propres bonbons chocolat, ganaches parfumées, pralinés croquants et maîtrisez le brillant miroir.",
+      "ar": "اكتشف روعة ونبل مادة الكاكاو. تعلم تقنيات تعديل حرارة الشوكولاتة، تحضير حشوات الشوكولاتة، صناعة حبات الـ Truffes والـ Ganaches اللذيذة والتحكم في اللمعان اللؤلئي."
+    },
+    "objectives": {
+      "fr": [
+        "Réussir la courbe thermique du chocolat (noir, lait, blanc)",
+        "Créer des décors artistiques en chocolat",
+        "Concevoir des ganaches lisses, aérées et des pralinés artisanaux"
+      ],
+      "ar": [
+        "قراءة المنحنى الحراري وضبط درجات الصهر والتبريد للشوكولاتة بمختلف أنواعها",
+        "تصميم أشكال وديكورات تزيين مبهرة من الشوكولاتة الصلبة",
+        "تركيب حشوات غاناش ناعمة وبرايتات براليني مقرمشة يدوياً"
+      ]
+    },
+    "modules": {
+      "fr": [
+        "Origine et types de cacao",
+        "Tempérage sur marbre et trempage des bonbons",
+        "Moulage, cristallisation et démoulage parfait",
+        "Techniques de coloration au pistolet / décors"
+      ],
+      "ar": [
+        "أصول حبة الكاكاو وتصنيف المنتجات ومستويات الزبدة الكاكاو",
+        "تعديل الحرارة على الرخام والقولبة الذكية باليدين",
+        "بلورة الشوكولاته في التبريد لتسهيل استخراج الحبات بلمعان فائق",
+        "تقنيات التلوين الهوائي للشكولاتة الرائعة والمناسبات"
+      ]
+    },
+    "requirements": {
+      "fr": [
+        "Aucun prérequis. Cette formation est idéale en complément d’une formation Pâtisserie."
+      ],
+      "ar": [
+        "لا يشترط أي خبرة سابقة. هذا التكوين مكمل مثالي وخرافي لتخصص الحلويات."
+      ]
+    },
+    "careers": {
+      "fr": [
+        "Maître Chocolatier artisan",
+        "Prestataire événementiel haut de gamme",
+        "Spécialiste décors en grand hôtel"
+      ],
+      "ar": [
+        "صانع شوكولاتة معتمد مستقل ومبدع",
+        "تقديم علب هدايا وشوكولاتة مخصصة للمناسبات الفخمة والأعراس",
+        "مختص تزيين وهياكل شوكولاتية فنية للفنادق الكبرى والمطاعم"
+      ]
+    },
+    "image": {
+      "src": "/images/formations/chocolaterie.png",
+      "credit": "Illustration — photo de l'école à venir"
+    }
+  },
+  {
+    "slug": "informatique",
+    "order": 8,
+    "track": "a-la-carte",
+    "family": "bureau",
+    "title": {
+      "fr": "Informatique et bureautique",
+      "ar": "إعلام آلي ومكتبية وإدارية"
+    },
+    "shortTitle": {
+      "fr": "Informatique",
+      "ar": "الإعلام الآلي"
+    },
+    "summary": {
+      "fr": "Maîtrisez les outils informatiques bureautiques essentiels et l’internet.",
+      "ar": "أتقن المهارات الرقمية الأساسية، معالجة النصوص، الجداول الإلكترونية، والاتصال المهني."
+    },
+    "duration": {
+      "fr": "1 mois et demi",
+      "ar": "شهر ونصف"
+    },
+    "durationWeeks": 6.5,
+    "certification": {
+      "fr": "Attestation de compétence en bureautique",
+      "ar": "شهادة كفاءة في الإعلام الآلي والمكتبية"
+    },
+    "overview": {
+      "fr": "La réussite professionnelle moderne nécessite d’excellentes bases bureautiques. Apprenez Word, Excel, PowerPoint et les méthodes de gestion documentaire et de messagerie professionnelle.",
+      "ar": "يتطلب التميز والنجاح الوظيفي المعاصر إتقان مهارات الحوسبة والمكتبية. تعلم معالجة التقارير وكتابة المراسلات (Word)، تنظيم وحساب البيانات (Excel)، والبريد والإنتاج الرقمي ككل."
+    },
+    "objectives": {
+      "fr": [
+        "Produire rapidement des rapports pros et courriers structurés",
+        "Créer des feuilles de calcul automatisées et tableaux de bord financiers simples",
+        "Organiser le stockage Cloud de l’administration commerciale"
+      ],
+      "ar": [
+        "صياغة احترافية وسريعة للتقارير والمراسلات الرسمية في العمل",
+        "صناعة وحساب ميزانيات وجداول معقدة وتلقائية بمجالات تسيير الإنتاج المالي والعمال",
+        "حجوزات، تسويق، إدارة وتنظيم مستودعات التخزين السحابية للمؤسسات"
+      ]
+    },
+    "modules": {
+      "fr": [
+        "Introduction et Windows fondamental",
+        "Word d’entreprise : Conception et modèles",
+        "Excel métier : Tableaux, formules et graphiques",
+        "Outils collaboratifs cloud et sécurité"
+      ],
+      "ar": [
+        "مقدمة في نظام النوافذ Windows وأمن الحواسيب",
+        "منسق النصوص Word: تحضير وإنشاء النماذج الرسمية",
+        "منظم البيانات Excel: الصيغ، المخططات البيانية والجداول المحورية",
+        "أدوات العمل الجماعي السحابي، والبريد الإلكتروني المهني والبحث"
+      ]
+    },
+    "requirements": {
+      "fr": [
+        "Savoir lire et écrire, curiosité pour le digital."
+      ],
+      "ar": [
+        "إتقان القراءة والكتابة، والفضول والرغبة في دخول معالجة التكنلوجيا الرقمية."
+      ]
+    },
+    "careers": {
+      "fr": [
+        "Secrétaire / Assistant administratif ou commercial",
+        "Chargé de saisie de données pour entreprises",
+        "Gestionnaire de caisse informatisée"
+      ],
+      "ar": [
+        "سكرتير / مساعد إداري وتجاري متكامل",
+        "عون مدخل ومسجل بيانات للشركات والمصالح العمومية",
+        "مشرف الصناديق الرقمية ونقاط البيع للمحلات التجارية الكبرى"
+      ]
+    },
+    "image": {
+      "src": "/images/formations/informatique.png",
+      "credit": "Illustration — photo de l'école à venir"
+    }
+  },
+  {
+    "slug": "infographie",
+    "order": 9,
+    "track": "a-la-carte",
+    "family": "bureau",
+    "title": {
+      "fr": "Infographie et design graphique",
+      "ar": "تصميم جرافيكي وإعلاني"
+    },
+    "shortTitle": {
+      "fr": "Infographie",
+      "ar": "التصميم الجرافيكي"
+    },
+    "summary": {
+      "fr": "Formation en design graphique et maîtrise des outils créatifs numériques professionnels.",
+      "ar": "تكوين متميز في الاتصال البصري وتصميم الهويات وتجارة الإعلانات عبر Photoshop و Illustrator."
+    },
+    "duration": {
+      "fr": "2 mois",
+      "ar": "شهران"
+    },
+    "durationWeeks": 8.6,
+    "certification": {
+      "fr": "Certificat de compétence professionnelle",
+      "ar": "شهادة كفاءة مهنية في التصميم"
+    },
+    "overview": {
+      "fr": "Le monde visuel offre d’immenses carrières. Apprenez Photoshop pour le traitement de l’image et Illustrator pour la création vectorielle, la conception de logos et la communication commerciale.",
+      "ar": "المجال البصري يفتح لك آفاق ريادية وثورية. تعلم برمجيات Adobe الرائدة عالمياً لفلترة، تحرير الصور، إنشاء لوغو احترافي، بياقات التعبئة للمنتجات وتصميم منشورات السوشل ميديا."
+    },
+    "objectives": {
+      "fr": [
+        "Comprendre les règles de base du design, de la typographie et des couleurs",
+        "Dessiner des logos d’entreprise durables et modernes",
+        "Créer des visuels marketing percutants prêts à l’impression ou le web"
+      ],
+      "ar": [
+        "فهم قواعد الفن البصري، العلاقات اللونية وهندسة الخطوط والكتل",
+        "ابتكار شعارات تجارية ذكية وحديثة ومتفاعلة",
+        "إعداد ملصقات إشهارية وتصاميم السوشيال ميديا وتجهيز الملفات للطباعة"
+      ]
+    },
+    "modules": {
+      "fr": [
+        "Théories et fondamentaux graphiques",
+        "Pratique Adobe Photoshop (Calques, masques, retouches)",
+        "Pratique Adobe Illustrator (Tracés vectoriels, icônes)",
+        "Conception charte graphique et portfolios"
+      ],
+      "ar": [
+        "نظريات التصاميم وصناعة الصورة والهوية البصرية",
+        "التدريب على فوتوشوب Photoshop: الليرات، فلاتر، دمج وتطبيقات",
+        "التدريب على إليستريتور Illustrator: الرسم المتجهي، الشعارات، الأنماط",
+        "تصميم وبناء معرض أعمالك الخاص لجلب أول زبون"
+      ]
+    },
+    "requirements": {
+      "fr": [
+        "Avoir un ordinateur personnel portable souhaité, esprit créatif."
+      ],
+      "ar": [
+        "يفضل امتلاك حاسوب محمول شخصي للمتابعة والتطبيق، مع روح إبداعية."
+      ]
+    },
+    "careers": {
+      "fr": [
+        "Infographiste Junior en agence de communication",
+        "Designer Graphique en Freelance indépendant",
+        "Créateur de contenus visuels et de publicités digitales"
+      ],
+      "ar": [
+        "مصمم جرافيكي في وكالة إعلانات واتصالات",
+        "مصمم حر (Freelance) عبر مواقع العمل عن بعد العالمية",
+        "عون ومصمم محتوى إعلاني للشركات والمصانع ومتاجر البيع"
+      ]
+    },
+    "image": {
+      "src": "/images/formations/infographie.png",
+      "credit": "Illustration — photo de l'école à venir"
+    }
+  },
+  {
+    "slug": "agent-hse",
+    "order": 10,
+    "track": "a-la-carte",
+    "family": "securite",
+    "title": {
+      "fr": "Agent HSE (hygiène, sécurité, environnement)",
+      "ar": "عون النظافة، الأمن والبيئة HSE"
+    },
+    "shortTitle": {
+      "fr": "Agent HSE",
+      "ar": "عون HSE"
+    },
+    "summary": {
+      "fr": "Formation en hygiène, sécurité routière et industrielle et environnement.",
+      "ar": "تكوين متميز في تسيير مخاطر العمل، معايير السلامة، التدخل والإسعاف في المؤسسات والورشات."
+    },
+    "duration": {
+      "fr": "3 mois",
+      "ar": "3 أشهر"
+    },
+    "durationWeeks": 13,
+    "certification": {
+      "fr": "Certificat professionnel HSE",
+      "ar": "شهادة مهنية في النظافة والأمن والبيئة"
+    },
+    "overview": {
+      "fr": "Devenez le garant de la sécurité en entreprise. Apprenez le cadre réglementaire, l’analyse des risques, l’établissement des plans d’intervention et formez-vous au secourisme.",
+      "ar": "كن الحامي وصاحب القرار لضمان السلامة في المؤسسات الإنتاجية والخدماتية. تعلم كيفية قراءة وتحديد المخاطر، التنسيق لخطط الإجلاء وحرائق المصانع والإسعاف الأولي."
+    },
+    "objectives": {
+      "fr": [
+        "Identifier et évaluer les risques physiques, chimiques et biologiques au travail",
+        "Connaître les lois de protection de l’environnement industriel",
+        "Faire appliquer les directives de sécurité de manière diplomatique"
+      ],
+      "ar": [
+        "تحديد، تصنيف وتحييد المخاطر المادية، الكيميائية والبيولوجية في مكان العمل",
+        "معرفة القوانين والقواعد الوطنية والبيئية لتسيير النفايات الصناعية والأمن",
+        "فرض شروط السلامة والتطبيق الصارم للملابس الوقائية بحكمة وقوة إدارية"
+      ]
+    },
+    "modules": {
+      "fr": [
+        "Législation et réglementation HSE nationale",
+        "Évaluation des risques et document unique",
+        "Prévention incendie et utilisation des extincteurs",
+        "Gestes d’urgence et secourisme (SST)"
+      ],
+      "ar": [
+        "التشريعات والأنظمة القانونية الجزائرية الحاكمة للصحة والأمن في العمل",
+        "تقصي الحوادث وتقييم المخاطر وكتابة التقارير الإدارية الأمنية",
+        "تقنيات مكافحة الحرائق والتعامل مع مطفأة الحرس والأنواع الثلاثة للحرائق",
+        "الإسعاف الأولي الطبيعي والقلبي والتنفسي"
+      ]
+    },
+    "requirements": {
+      "fr": [
+        "Niveau d’études minimal demandé.",
+        "Sens des responsabilités et sang-froid élevé."
+      ],
+      "ar": [
+        "الحد الأدنى للمستوى الدراسي المطلوب لتسجيل التخصص.",
+        "تحمل كامل المسؤوليات، الحكمة والهدوء التام والقدرة على التدخل."
+      ]
+    },
+    "careers": {
+      "fr": [
+        "Inspecteur / Superviseur HSE dans la construction",
+        "Agent de sécurité et d’organisation industrielle",
+        "Responsable sécurité incendie dans des établissements de services"
+      ],
+      "ar": [
+        "عون أو مشرف أمن وسلامة HSE في ورشات البناء والمصانع",
+        "عون وقاية وصحة في المؤسسات النفطية والسياحية والصناعية",
+        "مسؤول سلامة وأمن وإجراءات الحماية في الفنادق الكبرى والمستشفيات والشركات"
+      ]
+    },
+    "image": {
+      "src": "/images/formations/agent-hse.png",
+      "credit": "Illustration — photo de l'école à venir"
+    }
+  },
+  {
+    "slug": "cake-design",
+    "order": 11,
+    "track": "atelier",
+    "family": "patisserie",
+    "title": {
+      "fr": "Cake design",
+      "ar": "ورشة عمل: تزيين الكعك الفني"
+    },
+    "shortTitle": {
+      "fr": "Cake design",
+      "ar": "تزيين الكعك"
+    },
+    "summary": {
+      "fr": "Création artistique, recouvrement en pâte à sucre et décoration de gâteaux d’exception.",
+      "ar": "ورشة تطبيقية احترافية لتغطية الكعكات بعجينة السكر الطرية وصناعة مجسمات وتنسيقات فنية."
+    },
+    "duration": {
+      "fr": "1 semaine, intensif",
+      "ar": "أسبوع واحد مكثف"
+    },
+    "durationWeeks": 1,
+    "certification": {
+      "fr": "Attestation d'atelier",
+      "ar": "شهادة مشاركة في ورشة"
+    },
+    "overview": {
+      "fr": "Devenez un virtuose des fêtes prestigieuses. Apprenez à lisser les angles de crème, modeler des fleurs comestibles, peindre sur sucre et assembler des gâteaux d’anniversaire ou mariage de plusieurs étages.",
+      "ar": "كن النجم اللامع في أعياد الميلاد والأعراس الفخمة. تعلم كيفية الحصول على حواف حادة رائعة، قولبة وصناعة مجسمات وأزهار السكر الحية والتشكيل الفني اليدوي."
+    },
+    "objectives": {
+      "fr": [
+        "Maîtriser le lissage parfait (chocolat de couverture et ganache)",
+        "Apprendre le recouvrement sans plis de la pâte à sucre",
+        "Structurer de manière sécurisée un gâteau étagé géant (Wedding cake)"
+      ],
+      "ar": [
+        "إتقان التمليس التام للحواف الحادة عبر الشوكولاتة والتغطية",
+        "تعلم تغطية الكعك بدون عيوب وتشققات أو فقاعات هواء وبكل انسيابية للزوايا",
+        "بناء وهيكلة ودعم الكعكات الشاهقة متعددة الأدوار (Wedding cake) بأمان"
+      ]
+    },
+    "modules": {
+      "fr": [
+        "Recettes spéciales de gâteaux d’assise (Sponge cake, Molly)",
+        "Techniques de garniture stable (Ganache de fourrage)",
+        "Recouvrement, lissage parfait et angles droits",
+        "Modelage créatif tridimensionnel"
+      ],
+      "ar": [
+        "استكشاف وصفات الكيك المتين الصالح للدعم والديكور (Molly cake, Sponge)",
+        "تقنيات تحضير حشوات ثابتة وناعمة ومقاومة للحرارة",
+        "عملية طلاء الزوايا القائمة، تمليس الأطراف ووضع عجينة السكر",
+        "تقنيات صناعة ورود ومجسمات كرتونية وشخصيات ثلاثية الأبعاد"
+      ]
+    },
+    "requirements": {
+      "fr": [
+        "Pratique courante de la pâtisserie d’usage recommandée."
+      ],
+      "ar": [
+        "المعرفة وممارسة صناعة الكيك البسيطة في المطبخ تعد ميزة رائعة."
+      ]
+    },
+    "careers": {
+      "fr": [
+        "Cake Designer indépendant pour événements spéciaux",
+        "Spécialiste décoration sur commande",
+        "Animateur d’ateliers créatifs gastronomiques"
+      ],
+      "ar": [
+        "مصمم كعك مستقل لطلبات الأعراس وأعياد الميلاد والشركات",
+        "مختص تزيين حلويات في مخابز ومصانع حلويات المناسبات الكبرى",
+        "ابتكار علامة تجارية فريدة من البيت لإنتاج الكاب كيك وتقديم الحلويات الراقية"
+      ]
+    },
+    "image": {
+      "src": "/images/formations/cake-design.png",
+      "credit": "Illustration — photo de l'école à venir"
+    }
+  },
+  {
+    "slug": "layer-cake",
+    "order": 12,
+    "track": "atelier",
+    "family": "patisserie",
+    "title": {
+      "fr": "Layer cake et pâtisserie tendance",
+      "ar": "ورشة عمل: لير كيك والحلويات العصرية"
+    },
+    "shortTitle": {
+      "fr": "Layer cake",
+      "ar": "كعكة الطبقات"
+    },
+    "summary": {
+      "fr": "Techniques modernes de pâtisserie événementielle, glaçages miroirs et dripping.",
+      "ar": "ورشة تطبيقية لابتكار كعكات الطبقات العصرية، صناعة الشوكولاتة الذائبة المتساقطة والكريمات الخفيفة."
+    },
+    "duration": {
+      "fr": "3 jours, intensif",
+      "ar": "3 أيام مكثفة"
+    },
+    "durationWeeks": 0.6,
+    "certification": {
+      "fr": "Attestation d'atelier",
+      "ar": "شهادة مشاركة في ورشة"
+    },
+    "overview": {
+      "fr": "L’une des tendances les plus vendeuses de la pâtisserie moderne. Maîtrisez le montage en couche, les effets de texture, le drip de chocolat parfait et la décoration contemporaine en crème chantilly, meringue ou fruits frais.",
+      "ar": "من أكثر صيحات الطعام والحلويات رغبة ومبيعاً في الجزائر. تعلم تركيب الكيك متعدد الطبقات المتجانسة، صناعة الكريمات الأنيقة المخفوقة، تقنيات سيلان الشوكولاته المتناسق والإكسسوارات العصرية."
+    },
+    "objectives": {
+      "fr": [
+        "Réaliser des génoises ultra-moelleuses avec une tenue impeccable",
+        "Maîtriser le montage en couches uniformes de crèmes légères farcies",
+        "Créer le drip effect parfait sans coulures excessives"
+      ],
+      "ar": [
+        "صناعة كيك جينواز خفيف جداً، مطاطي ومتماسك بأمان",
+        "تركيب طبقات متساوية ومحشوة بالفواكه والمقرمشات والشوكولاتوات الكثيفة",
+        "إتقان اللمسة النهائية الفنية لتساقط الصوص المتجمد (Drip) بشكل بديع"
+      ]
+    },
+    "modules": {
+      "fr": [
+        "Génoise moderne et découpes de disques",
+        "Crèmes tendance (Crème au beurre meringue suisse, Ganache montée)",
+        "Dressing de couches, insertion croustillante et fruits",
+        "Finition extérieure, dripping et décors de macarons/fleurs"
+      ],
+      "ar": [
+        "تحضير الجينواز المثالية للتقطيع الدقيق",
+        "تركيز الكريمات الخفيفة الهوائية (Swiss Meringue Buttercream, Ganache monté)",
+        "تجميع وحشو الكيك وتثبيته المظهري الخارجي",
+        "ميكانيزم تزيين السطح، صناعة سيلان الشوكولاتة والأزهار والمكارون"
+      ]
+    },
+    "requirements": {
+      "fr": [
+        "Aucun prérequis. Ouvert même aux débutants motivés."
+      ],
+      "ar": [
+        "مفتوح للمبتدئين والهواة وعشاق صناعة كيك الأعياد بالمنزل."
+      ]
+    },
+    "careers": {
+      "fr": [
+        "Faire de sa passion d’excellent revenus à domicile",
+        "Spécialisation dans les salons de thé à forte identité moderne",
+        "Conception de desserts de fêtes d’entreprises"
+      ],
+      "ar": [
+        "تحويل الهواية المنزلية لمصدر دخل ممتاز ومستمر من البيت",
+        "العمل وتطوير عروض مطاعم وصالونات الشاي المعاصرة ومحلات الكيك",
+        "صناعة بوفيهات المناسبات وتقديم الحلويات المحدثة والمبتكرة"
+      ]
+    },
+    "image": {
+      "src": "/images/formations/layer-cake.png",
+      "credit": "Illustration — photo de l'école à venir"
+    }
+  },
+  {
+    "slug": "barman",
+    "order": 13,
+    "track": "atelier",
+    "family": "accueil",
+    "title": {
+      "fr": "Barman / Barmaid",
+      "ar": "ورشة عمل: بارمان وسيرفيس المشروبات"
+    },
+    "shortTitle": {
+      "fr": "Barman / Barmaid",
+      "ar": "بارمان"
+    },
+    "summary": {
+      "fr": "Service, mixologie et techniques professionnelles de préparation de boissons.",
+      "ar": "ورشة تطبيقية فريدة لتعلم تحضير العصائر الفنية، المشروبات الفوارة، ميكس المكونات اللذيذة."
+    },
+    "duration": {
+      "fr": "2 semaines",
+      "ar": "أسبوعان"
+    },
+    "durationWeeks": 2,
+    "certification": {
+      "fr": "Attestation d'atelier",
+      "ar": "شهادة مشاركة في ورشة"
+    },
+    "overview": {
+      "fr": "Le Barman ou la Barmaid est le créateur de l’ambiance et du goût des lounges et hôtels de luxe. Apprenez à manier le shaker, doser les sirops, créer des cocktails sans alcool signatures raffinés et maîtrisez le flair bartending élémentaire.",
+      "ar": "البارمان هو صانع المتعة والذوق والأجواء الحماسية الراقية في كبرى الصالات والفنادق الفخمة. تعلم كيفية استخدام الشيكر، خلط السيروب والنكهات، تحضير الكوكتيلات المنعشة العصرية وطرق الخدمة الاستعراضية والتزيين."
+    },
+    "objectives": {
+      "fr": [
+        "Connaître les alliances de goûts et classifications de boissons",
+        "Maîtriser l’utilisation du matériel professionnel (Shaker, Doseur, Cuillère, Verres)",
+        "Concevoir des boissons signature originales et des cocktails haut de gamme"
+      ],
+      "ar": [
+        "دراسة الثقافات الذوقية وتصنيف النكهات والمكونات المنسجمة",
+        "إتقان كامل العتاد والأدوات (شيكر، الميزان الدقيق، ملاعق الخلط، الكؤوس المتفردة)",
+        "ابتكار خلطات ومشروبات حصرية وعصرية ومبهرة للزبائن"
+      ]
+    },
+    "modules": {
+      "fr": [
+        "Mise en place du bar et hygiène des bouteilles",
+        "Techniques de versement et mesure de précision",
+        "Recettes classiques internationales (Cocktails sans alcool de luxe)",
+        "Design visuel des boissons (Garniture, herbes, fruits givrés)"
+      ],
+      "ar": [
+        "تنظيم وترتيب البار وسلامة ونظيفة العتاد وتنسيق القوارير",
+        "تقنيات السكب الفني الذاتي وحساب الدقة بالعين والوزن",
+        "طرق تحضير الكلاسيكيات العالمية (Moktails الإنعاشية، والكراميل والقهوة)",
+        "تصميم ورسم واجهة المشروب (الليمون، الأعشاب المنعشة، تجليد الكأس)"
+      ]
+    },
+    "requirements": {
+      "fr": [
+        "Aisance relationnelle, dynamisme et excellente mémoire et organisation."
+      ],
+      "ar": [
+        "اللباقة الكبيرة، الحيوية، والسرعة الخيالية في الحفظ وصناعة العلاقات الإنسانية."
+      ]
+    },
+    "careers": {
+      "fr": [
+        "Barman / Chef de bar dans les salons hôteliers",
+        "Mixologue dans les lounges réputés d’Algérie"
+      ],
+      "ar": [
+        "بارمان / باريستا في الفنادق الفاخرة وصالات الشاي المصنفة",
+        "مشرف قسم المشروبات والبارات ومقدم حفلات الكوكتيل الراقية"
+      ]
+    },
+    "image": {
+      "src": "/images/formations/barman.png",
+      "credit": "Illustration — photo de l'école à venir"
+    }
+  }
+]

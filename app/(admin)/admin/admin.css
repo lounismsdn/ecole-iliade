@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+/*
+ * The old admin's colour names, re-pointed at the new site's palette so its markup
+ * keeps working: "navy" is the school's indigo ink, "gold" (a teal in the old site)
+ * becomes the logo's orange, darkened enough to read as text on white.
+ */
+@theme {
+  --color-navy: #0b1240;
+  --color-gold: #b4500a;
+  --font-sans: var(--font-stack-text), var(--font-alexandria), system-ui, sans-serif;
+  --font-serif: var(--font-garamond), Garamond, Georgia, serif;
+}
+
+html[dir="rtl"] body {
+  font-family: var(--font-alexandria), var(--font-stack-text), system-ui, sans-serif;
+}
+body {
+  background: #f5f6fa;
+  color: #0b1240;
+  -webkit-font-smoothing: antialiased;
+}
+:focus-visible {
+  outline: 2px solid #2d46e0;
+  outline-offset: 2px;
+}

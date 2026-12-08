@@ -1,0 +1,37 @@
+import { defineConfig, globalIgnores } from "eslint/config";
+import nextVitals from "eslint-config-next/core-web-vitals";
+import nextTs from "eslint-config-next/typescript";
+
+const eslintConfig = defineConfig([
+  ...nextVitals,
+  ...nextTs,
+  {
+    // The admin ported from the old Vite app: kept close to the original on purpose.
+    // Its loose typing is known; new admin code lives in app/(admin) and follows the full rules.
+    files: ["admin-legacy/**"],
+    rules: {
+      "@typescript-eslint/no-explicit-any": "off",
+      "@typescript-eslint/no-unused-vars": "warn",
+      "react-hooks/set-state-in-effect": "off",
+      "react-hooks/exhaustive-deps": "off",
+      "@next/next/no-img-element": "off",
+      "jsx-a11y/alt-text": "off",
+      "react-hooks/purity": "off",
+      "react/no-unescaped-entities": "off",
+    },
+  },
+  // Override default ignores of eslint-config-next.
+  globalIgnores([
+    // Default ignores of eslint-config-next:
+    ".next/**",
+    "out/**",
+    "build/**",
+    "next-env.d.ts",
+    // Retired localStorage CMS, replaced by SiteContentView. Kept on disk, no longer imported.
+    "admin-legacy/AdminCMSView.tsx",
+    // Skills installed for Claude Code, not site code.
+    ".claude/**",
+  ]),
+]);
+
+export default eslintConfig;

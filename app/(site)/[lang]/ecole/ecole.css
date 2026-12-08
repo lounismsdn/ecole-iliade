@@ -1,0 +1,531 @@
+/* ==========================================================================
+   L'école. Builds on formations.css (.fp tokens and crumbs).
+   One light page, six different layouts: a full-width photo opening with
+   the title on it, a line of large figures, a list of lab names that swaps the photo
+   (after stauffer.org), a sticky photo beside three points, very large value
+   words that darken as you read, a tinted promise panel, then the visit + map.
+   Radii: photos and panels 8px, buttons 4px (site rule).
+   Motion: CSS scroll-driven reveals only, off under reduced motion.
+   ========================================================================== */
+
+.ek {
+  background: #fff;
+}
+.ek-title {
+  max-width: 18ch;
+  font-size: clamp(30px, 3.8vw, 52px);
+  line-height: 1.08;
+  text-wrap: balance;
+}
+html[lang="ar"] .ek-title {
+  font-size: clamp(26px, 3vw, 42px);
+}
+.ek h3 {
+  font-family: var(--display);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--ink);
+}
+html[lang="ar"] .ek h3 {
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.ek-sec {
+  padding-block: clamp(64px, 9vw, 128px);
+}
+
+/* ---------- Opening: one photo, full width, text on a shade at the bottom ---------- */
+.ek-hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(520px, calc(100svh - var(--header-h) - 64px), 820px);
+  overflow: hidden;
+  background: var(--ink);
+  color: var(--porcelain);
+}
+.ek-hero-img {
+  object-fit: cover;
+  object-position: 50% 40%;
+}
+/* Indigo shade from the bottom so the white text always reads, the photo stays clear above */
+.ek-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(11, 18, 64, 0.92) 0%,
+    rgba(11, 18, 64, 0.72) 30%,
+    rgba(11, 18, 64, 0.18) 62%,
+    rgba(11, 18, 64, 0) 80%
+  );
+  pointer-events: none;
+}
+.ek-hero-text {
+  position: relative;
+  z-index: 1;
+  padding-block: clamp(32px, 5vw, 72px);
+}
+.ek-hero .crumbs,
+.ek-hero .crumbs [aria-current] {
+  color: rgba(245, 246, 250, 0.82);
+}
+.ek-hero .crumbs a {
+  text-decoration-color: rgba(245, 246, 250, 0.45);
+}
+.ek-hero .crumbs a:hover {
+  color: #fff;
+}
+.ek-hero h1 {
+  max-width: 13ch;
+  font-size: clamp(42px, 6.4vw, 96px);
+  line-height: 1;
+  text-wrap: balance;
+  color: #fff;
+}
+html[lang="ar"] .ek-hero h1 {
+  font-size: clamp(36px, 5vw, 72px);
+  line-height: 1.3;
+}
+.ek-lede {
+  max-width: 44ch;
+  margin-top: clamp(14px, 2vw, 22px);
+  font-size: 18px;
+  line-height: 1.6;
+  color: rgba(245, 246, 250, 0.88);
+}
+
+/* ---------- Figures ---------- */
+.ek-figures {
+  border-block: 1px solid var(--line);
+  background: var(--porcelain);
+}
+.ek-figures dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+}
+.ek-figures dl > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: clamp(24px, 4vw, 44px) clamp(12px, 3vw, 40px);
+}
+.ek-figures dl > div:first-child {
+  padding-inline-start: 0;
+}
+.ek-figures dl > div + div {
+  border-inline-start: 1px solid var(--line);
+}
+.ek-figures dd {
+  margin: 0;
+  font-family: var(--font-garamond), Garamond, Georgia, serif;
+  font-size: clamp(38px, 6vw, 88px);
+  font-weight: 500;
+  line-height: 0.95;
+  font-variant-numeric: lining-nums;
+  color: var(--ink);
+}
+html[dir="rtl"] .ek-figures dd {
+  text-align: right;
+}
+.ek-figures dt {
+  font: 500 14px/1.35 var(--font-text);
+  color: var(--steel);
+}
+html[lang="ar"] .ek-figures dt {
+  font-family: var(--font-ar);
+}
+
+/* ---------- Labs: names list + photo stage ---------- */
+.ek-labs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(32px, 5vw, 80px);
+  margin-top: clamp(28px, 4vw, 48px);
+}
+.ek-lab-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line-strong);
+}
+.ek-lab-list li {
+  border-bottom: 1px solid var(--line);
+}
+.ek-lab-name {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 22px 0;
+  border: 0;
+  background: none;
+  font-family: var(--display);
+  font-size: clamp(26px, 3.2vw, 44px);
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--muted-ink, #8a8fae);
+  text-align: start;
+  cursor: pointer;
+  transition: color 0.25s var(--ease);
+}
+html[lang="ar"] .ek-lab-name {
+  font-size: clamp(22px, 2.6vw, 34px);
+  font-weight: 600;
+  line-height: 1.5;
+}
+/* A plus that turns into a minus on the open lab */
+.ek-lab-name::after {
+  content: "";
+  flex: none;
+  width: 18px;
+  height: 18px;
+  background:
+    linear-gradient(currentColor, currentColor) center / 18px 2px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 2px 18px no-repeat;
+  transition: transform 0.25s var(--ease);
+}
+.ek-lab-list li[data-on] .ek-lab-name {
+  color: var(--ink);
+}
+.ek-lab-list li[data-on] .ek-lab-name::after {
+  background: linear-gradient(currentColor, currentColor) center / 18px 2px no-repeat;
+}
+.ek-lab-name:hover {
+  color: var(--ink);
+}
+.ek-lab-panel {
+  padding-bottom: 24px;
+}
+.ek-lab-panel p {
+  max-width: 46ch;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--steel);
+}
+.ek-lab-photo {
+  position: relative;
+  display: none;
+  aspect-ratio: 4 / 3;
+  margin-bottom: 16px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--ink);
+}
+.ek-lab-photo img {
+  object-fit: cover;
+}
+.ek-lab-stage {
+  position: sticky;
+  top: calc(var(--header-h) + 24px);
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--ink);
+}
+.ek-lab-stage img {
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity 0.5s var(--ease), transform 0.8s var(--ease);
+}
+.ek-lab-stage img.on {
+  opacity: 1;
+  transform: none;
+}
+.ek-credit {
+  margin-top: 20px;
+  font: 400 12px/1.4 var(--font-text);
+  color: var(--steel);
+}
+
+/* ---------- How teaching works: sticky photo + points ---------- */
+.ek-how {
+  background: var(--porcelain);
+}
+.ek-how-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(32px, 6vw, 96px);
+}
+.ek-how-photo {
+  position: sticky;
+  top: calc(var(--header-h) + 24px);
+}
+.ek-how-photo span {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--ink);
+}
+.ek-how-photo img {
+  object-fit: cover;
+}
+.ek-how-list {
+  display: grid;
+  gap: clamp(32px, 5vw, 56px);
+  margin-top: clamp(28px, 4vw, 48px);
+}
+.ek-how-list article {
+  padding-inline-start: 20px;
+  border-inline-start: 2px solid var(--ink);
+}
+.ek-how-list p {
+  max-width: 44ch;
+  margin-top: 8px;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--steel);
+}
+
+/* ---------- Values: very large words ---------- */
+.ek-value-list {
+  margin: clamp(32px, 5vw, 56px) 0 0;
+}
+.ek-value-list > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 8px clamp(24px, 4vw, 64px);
+  padding-block: clamp(10px, 1.5vw, 18px);
+}
+.ek-value-list dt {
+  font-family: var(--display);
+  font-size: clamp(48px, 8.5vw, 128px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+html[lang="ar"] .ek-value-list dt {
+  font-size: clamp(40px, 6.5vw, 96px);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+.ek-value-list dd {
+  max-width: 34ch;
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--steel);
+}
+
+/* ---------- Promise panel ---------- */
+.ek-promise-sec {
+  padding-top: 0;
+}
+.ek-promise {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  gap: 28px clamp(32px, 5vw, 80px);
+  padding: clamp(28px, 5vw, 64px);
+  border-radius: 8px;
+  background: var(--porcelain);
+}
+.ek-promise ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ek-promise li {
+  position: relative;
+  padding-top: 36px;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+/* A drawn tick above each promise */
+.ek-promise li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 2px;
+  top: 4px;
+  width: 16px;
+  height: 9px;
+  border-bottom: 2px solid var(--ink);
+  border-left: 2px solid var(--ink);
+  transform: rotate(-45deg);
+}
+
+/* ---------- Visit ---------- */
+.ek-visit {
+  border-top: 1px solid var(--line);
+}
+.ek-visit-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 96px);
+}
+.ek-visit-text {
+  max-width: 42ch;
+  margin-top: 16px;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--steel);
+}
+.ek-visit-facts {
+  display: grid;
+  gap: 14px;
+  margin: 24px 0 0;
+}
+.ek-visit-facts dt {
+  font: 500 13px/1.4 var(--font-text);
+  color: var(--steel);
+}
+.ek-visit-facts dd {
+  margin: 2px 0 0;
+  font: 500 16px/1.45 var(--font-text);
+  color: var(--ink);
+}
+html[lang="ar"] :is(.ek-visit-facts dt, .ek-visit-facts dd) {
+  font-family: var(--font-ar);
+}
+.ek-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+/* The shared map card, set like the homepage one: light text on the indigo facade */
+.ek-visit .map {
+  width: 100%;
+  min-width: 0;
+  min-height: 420px;
+  aspect-ratio: auto;
+  border-radius: 8px;
+  overflow: hidden;
+  /* A grid lets the facade fill the card; height: 100% would not resolve against a min-height. */
+  display: grid;
+}
+.ek-visit .map-facade {
+  height: auto;
+  color: var(--porcelain);
+}
+.ek-visit .map-facade .link-arrow {
+  color: var(--porcelain);
+  text-decoration-color: rgba(245, 246, 250, 0.5);
+}
+.ek-visit .map-facade .link-arrow:hover {
+  color: #fff;
+  text-decoration-color: #fff;
+}
+.ek-visit .map-grid path {
+  stroke-width: 1.5;
+}
+
+/* ---------- Motion: reveals and the value words, driven by scroll position ---------- */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .ek-reveal {
+      animation: ek-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+    .ek-value-list dt {
+      animation: ek-ink linear both;
+      animation-timeline: view();
+      animation-range: cover 15% cover 45%;
+    }
+  }
+}
+@keyframes ek-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes ek-ink {
+  from {
+    color: #c5c8d9;
+  }
+  to {
+    color: var(--ink);
+  }
+}
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 900px) {
+  .ek-how-grid,
+  .ek-visit-grid,
+  .ek-promise {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ek-labs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ek-lab-stage {
+    display: none;
+  }
+  .ek-lab-photo {
+    display: block;
+  }
+  .ek-how-photo {
+    position: static;
+  }
+  .ek-how-photo span {
+    aspect-ratio: 16 / 10;
+  }
+  .ek-value-list > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+    padding-block: 14px;
+  }
+}
+@media (max-width: 720px) {
+  .ek-lede {
+    font-size: 16px;
+  }
+  .ek-hero {
+    min-height: min(calc(100svh - var(--header-h) - 96px), 620px);
+  }
+  .ek-hero-img {
+    object-position: 60% 30%;
+  }
+  .ek-figures dl > div {
+    padding: 22px 10px;
+  }
+  .ek-figures dt {
+    font-size: 12px;
+  }
+  .ek-lab-name {
+    padding: 18px 0;
+  }
+  .ek-promise ul {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+  .ek-visit .map {
+    min-height: 340px;
+  }
+  .ek-actions {
+    flex-direction: column;
+  }
+  .ek-actions > * {
+    width: 100%;
+  }
+  .ek-how-list p,
+  .ek-value-list dd,
+  .ek-promise li,
+  .ek-visit-text {
+    font-size: 16px;
+  }
+}

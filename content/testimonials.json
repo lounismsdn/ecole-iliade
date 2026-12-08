@@ -1,0 +1,38 @@
+[
+  {
+    "id": "test-1",
+    "name": "Karim Benali",
+    "role": {
+      "fr": "Diplômé en Cuisine Hôtelière — Chef cuisinier",
+      "ar": "خريج الطبخ الفندقي — رئيس طهاة حالياً"
+    },
+    "text": {
+      "fr": "“Une expérience extraordinaire à l’École Iliade. Les ateliers pratiques m’ont donné la confiance nécessaire et les formateurs, tous issus de grands hôtels, m’ont transmis la rigueur. J’ai trouvé mon travail de Chef de partie immédiatement après mon stage !”",
+      "ar": "“تجربتي في مدرسة إيلياد كانت نقلة نوعية في حياتي. التكوين التطبيقي والتدريبات اليومية منحتني ثقة مطلقة بالنفس. المكونون مهنيون رائعون علمونا الانضباط والصرامة الفندقية، وحصلت على وظيفتي في مطعم شهير عقب انتهاء التربص!”"
+    }
+  },
+  {
+    "id": "test-2",
+    "name": "Amel Mansouri",
+    "role": {
+      "fr": "Diplômée en Pâtisserie – Créatrice d’Atelier sucré",
+      "ar": "خريجة الحلويات — صاحبة متجر ومحل حلويات خاص"
+    },
+    "text": {
+      "fr": "“Les formateurs d’Iliade sont d’une patience et d’une compétence remarquables. En plus d’apprendre les bases du CAP, j’ai pu me perfectionner lors des ateliers de Cake Design. Aujourd’hui, j’ai ma propre entreprise de gâteaux d’exception de chez moi et les commandes ne désemplissent pas.”",
+      "ar": "“أساتذة مدرسة إيلياد محترفون غاية في الكفاءة والصبر والتعامل الأبوي. لم نتعلم فقط أساسيات تخصص الحلويات بل احترفنا معهم الديكور العصري اللذيذ وتزيين كعكات المناسبات. اليوم أملك اسمي التجاري ومشروعي الخاص وأتلقى طلبيات مذهلة يومياً.”"
+    }
+  },
+  {
+    "id": "test-3",
+    "name": "Yacine Merari",
+    "role": {
+      "fr": "Ancien Étudiant en CAP Réception — Agent de Conciergerie",
+      "ar": "خريج الاستقبال الفندقي — موظف استقبال فندقي"
+    },
+    "text": {
+      "fr": "“Je recommande vivement l’École Iliade. C’est la référence absolue en Algérie pour l’hôtellerie. Les cours sur les logiciels hôteliers et le jeu de rôle en conditions d’accueil réelles ont fait toute la différence lors de mes entretiens d’embauche.”",
+      "ar": "“أوصي بشدة بالتسجيل في مدرسة إيلياد للفندقة والسياحة. تعتبر المرجع الأول والأنسب في الجزائر للاحتراف الفندقي. دروس برمجيات الاستقبال ومحاكاة العلاقات مع الزبائن بالمدرسة صنعت الفارق التام لي في مقابلات التوظيف بالفنادق الكبرى.”"
+    }
+  }
+]

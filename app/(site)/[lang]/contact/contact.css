@@ -1,0 +1,329 @@
+/* ==========================================================================
+   Contact. Builds on formations.css (.fp tokens, crumbs, head).
+   Phones first: the page is a list of things you can tap (write, call,
+   e-mail, get directions), then the visit (map, address, the week), then a
+   written question that opens in WhatsApp. On a wide screen the visit stays
+   in view beside the other two.
+   Radii: panels 8px, buttons 4px (site rule).
+   ========================================================================== */
+
+.ct {
+  background: #fff;
+}
+.ct .fp-head {
+  padding-bottom: clamp(24px, 3vw, 40px);
+  border-bottom: 1px solid var(--line);
+}
+
+/* Open now / closed, in Béjaïa time. The line keeps its height before it fills in. */
+.ct-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 24px;
+  margin-top: 18px;
+  font: 500 15px/1.4 var(--font-text);
+  color: var(--steel);
+}
+html[lang="ar"] .ct-status {
+  font-family: var(--font-ar);
+}
+.ct-status[data-state="open"] {
+  color: var(--ink);
+}
+.ct-dot {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--steel);
+}
+.ct-status[data-state="open"] .ct-dot {
+  background: var(--color-wa);
+  box-shadow: 0 0 0 4px rgba(18, 140, 74, 0.14);
+}
+
+/* ---------- Body: ways and question on one side, the visit on the other ---------- */
+.ct-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  grid-template-areas:
+    "ways visit"
+    "ask visit";
+  align-items: start;
+  gap: clamp(48px, 6vw, 80px) clamp(40px, 6vw, 96px);
+  padding-block: clamp(36px, 5vw, 64px) clamp(64px, 8vw, 112px);
+}
+.ct-ways {
+  grid-area: ways;
+}
+.ct-visit {
+  grid-area: visit;
+  position: sticky;
+  top: calc(var(--header-h) + 24px);
+}
+.ct-ask {
+  grid-area: ask;
+}
+.fp .ct-h {
+  margin-bottom: 16px;
+  font-size: clamp(26px, 2.6vw, 34px);
+  line-height: 1.15;
+}
+html[lang="ar"] .fp .ct-h {
+  font-size: clamp(23px, 2.2vw, 28px);
+}
+
+/* ---------- Ways: one row per action, the whole row is the link ---------- */
+.ct-ways ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line-strong);
+}
+.ct-way {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 20px;
+  align-items: center;
+  gap: 16px;
+  min-height: 76px;
+  padding: 14px 4px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  text-decoration: none;
+  transition: background-color 0.2s var(--ease);
+}
+.ct-ico {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--porcelain);
+  color: var(--ink);
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+.ct-ico svg {
+  width: 20px;
+  height: 20px;
+}
+.ct-wa {
+  width: 22px;
+  height: 22px;
+  color: var(--color-wa);
+}
+.ct-way-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.ct-way-label {
+  font: 500 13px/1.4 var(--font-text);
+  color: var(--steel);
+}
+.ct-way-value {
+  overflow-wrap: anywhere;
+  font: 500 18px/1.35 var(--font-text);
+  color: var(--ink);
+}
+html[lang="ar"] .ct-way-label,
+html[lang="ar"] .ct-way-value:not([dir="ltr"]) {
+  font-family: var(--font-ar);
+}
+/* Numbers and the e-mail stay left to right but sit on the reading side in Arabic */
+html[dir="rtl"] .ct-way-value[dir="ltr"] {
+  text-align: right;
+}
+.ct-go {
+  width: 20px;
+  height: 20px;
+  color: var(--steel);
+  transition: transform 0.25s var(--ease), color 0.2s var(--ease);
+}
+html[dir="rtl"] .ct-go {
+  transform: scaleX(-1);
+}
+.ct-way:hover .ct-ico {
+  background: var(--ink);
+  color: #fff;
+}
+.ct-way:hover .ct-wa {
+  color: #5fd38f;
+}
+.ct-way:hover .ct-go {
+  color: var(--ink);
+  transform: translateX(4px);
+}
+html[dir="rtl"] .ct-way:hover .ct-go {
+  transform: scaleX(-1) translateX(4px);
+}
+.ct-way:focus-visible {
+  outline: 2px solid var(--burner);
+  outline-offset: 2px;
+}
+/* WhatsApp is how most people write to the school: its row comes first and reads first */
+.ct-way[data-kind="wa"] .ct-way-label {
+  color: var(--ink);
+}
+
+/* ---------- Visit: map, address, the week ---------- */
+.ct-visit .map {
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  min-height: clamp(340px, 30vw, 420px);
+  aspect-ratio: auto;
+  border-radius: 8px;
+  overflow: hidden;
+}
+/* The buttons sit at the top of the card, so the pin goes a little below the middle */
+.ct-visit .map-pin {
+  margin-top: 56px;
+}
+.ct-visit .map-facade {
+  height: auto;
+  color: var(--porcelain);
+}
+.ct-visit .map-facade .link-arrow {
+  color: var(--porcelain);
+  text-decoration-color: rgba(245, 246, 250, 0.5);
+}
+.ct-visit .map-facade .link-arrow:hover {
+  color: #fff;
+  text-decoration-color: #fff;
+}
+.ct-visit .map-grid path {
+  stroke-width: 1.5;
+}
+.ct-facts {
+  display: grid;
+  gap: 18px;
+  margin: 20px 0 0;
+}
+.ct-facts dt {
+  font: 500 13px/1.4 var(--font-text);
+  color: var(--steel);
+}
+.ct-facts dd {
+  margin: 4px 0 0;
+  font: 500 16px/1.5 var(--font-text);
+  color: var(--ink);
+}
+html[lang="ar"] :is(.ct-facts dt, .ct-facts dd) {
+  font-family: var(--font-ar);
+}
+.ct-week {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+.ct-week li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.ct-week li + li span:last-child {
+  color: var(--steel);
+}
+
+/* ---------- Question: a short form that opens WhatsApp ---------- */
+.ct-ask-text {
+  max-width: 48ch;
+  margin-bottom: 20px;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--steel);
+}
+.ct-form {
+  display: grid;
+  gap: 18px;
+  padding: clamp(20px, 3vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--porcelain);
+}
+.ct-field label {
+  display: block;
+  margin-bottom: 6px;
+  font: 500 14px/1.4 var(--font-text);
+  color: var(--ink);
+}
+html[lang="ar"] .ct-field label {
+  font-family: var(--font-ar);
+}
+.ct-field :is(input, textarea) {
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: #fff;
+  font: 400 16px/1.45 var(--font-text);
+  color: var(--ink);
+  transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+html[lang="ar"] .ct-field :is(input, textarea) {
+  font-family: var(--font-ar);
+}
+.ct-field textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+.ct-field :is(input, textarea)::placeholder {
+  color: #8b8fa8;
+}
+.ct-field :is(input, textarea):focus {
+  outline: none;
+  border-color: var(--ink);
+  box-shadow: 0 0 0 3px rgba(11, 18, 64, 0.12);
+}
+.ct-send {
+  justify-self: start;
+}
+.ct-send .wa-ico {
+  width: 20px;
+  height: 20px;
+  color: #5fd38f;
+}
+.ct-apply {
+  margin-top: 24px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--steel);
+}
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 960px) {
+  .ct-body {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "ways"
+      "visit"
+      "ask";
+  }
+  .ct-visit {
+    position: static;
+  }
+}
+@media (max-width: 720px) {
+  .ct-way {
+    min-height: 72px;
+    gap: 14px;
+  }
+  .ct-way-value {
+    font-size: 17px;
+  }
+  .ct-form {
+    margin-inline: calc(var(--gutter) * -1);
+    padding: 20px var(--gutter);
+    border-inline: 0;
+    border-radius: 0;
+  }
+  .ct-send {
+    justify-self: stretch;
+  }
+}

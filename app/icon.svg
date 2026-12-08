@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 72" role="img" aria-label="Flambeau Iliade">
+  <!-- Original drawing for École Iliade (2026-11-30). Not derived from the stock torch: free to use as marker, favicon and UI glyph.
+       Colours: flame #F98613, core and body #0B1240. On indigo grounds use core #2D46E0, body #AEB4D6, grooves #0B1240. -->
+  <path fill="#F98613" d="M16 1.5C18.2 7.5 24.5 10.8 25.6 18.4C26.6 25.2 22.4 30.5 16 30.5C9.6 30.5 5.4 25.2 6.4 18.4C7 14.4 9.2 11.6 10.9 9.2C11.1 12.2 12.2 14.3 13.9 15.4C13.3 10.4 14 5.8 16 1.5Z"/>
+  <path fill="#0B1240" d="M16 14.5C17.2 17.6 20.6 19.6 20.6 23.8C20.6 27.6 18.6 30 16 30C13.4 30 11.4 27.6 11.4 24.4C11.4 22.2 12.6 20.8 13.6 19.6C13.9 21 14.5 21.8 15.3 22.2C15 19.4 15.2 16.8 16 14.5Z"/>
+  <g fill="#0B1240">
+    <rect x="5.5" y="31.4" width="21" height="3.2" rx="1.6"/>
+    <path d="M7.4 35.6H24.6L21.7 42.2H10.3Z"/>
+    <rect x="10.8" y="43.2" width="10.4" height="2.6" rx="1.3"/>
+    <path d="M11.6 46.8H20.4L18.2 68.4C18 70.4 14 70.4 13.8 68.4Z"/>
+  </g>
+  <path fill="none" stroke="#F5F6FA" stroke-width=".7" stroke-linecap="round" d="M14.5 49L15.3 66.5M17.5 49L16.7 66.5"/>
+</svg>

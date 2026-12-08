@@ -1,0 +1,53 @@
+[
+  {
+    "id": "news-1",
+    "date": "2026-05-20",
+    "title": {
+      "fr": "Nouvelle Session de Formation 2026",
+      "ar": "افتتاح التسجيلات للدورة التدريبية الجديدة 2026"
+    },
+    "content": {
+      "fr": "Les inscriptions sont désormais officiellement ouvertes pour les nouvelles promotions en Cuisine Hôtelière, Pâtisserie, Réception, et Formations à la carte. Bénéficiez d’un cursus 100% pratique encadré par des professionnels du métier. Les places sont limitées afin de garantir un encadrement personnalisé à chaque étudiant. Déposez votre candidature en ligne dès aujourd’hui !",
+      "ar": "يسر مدرسة إيلياد الإعلان عن فتح باب التسجيلات للموسم التدريبي الجديد في تخصصات الطبخ الفندقي، الحلويات، الاستقبال الفندقي، وعون HSE وباقي التخصصات. نضمن لكم تكويناً عالي المستوى، تطبيقياً بالكامل، مع مرافقة لتوفير التربص التطبيقي. يرجى التقديم عبر استمارة التسجيل في الموقع لضمان حجز مقعدكم."
+    },
+    "category": {
+      "fr": "Sessions",
+      "ar": "دورات جديدة"
+    },
+    "imageSource": "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&q=80&w=800"
+  },
+  {
+    "id": "news-2",
+    "date": "2026-05-15",
+    "title": {
+      "fr": "Atelier Intensif de Cake Design Artistique",
+      "ar": "ورشة عمل مكثفة وحصرية لتزيين الكعك الفني"
+    },
+    "content": {
+      "fr": "Participez à notre prochain atelier pratique animé par des experts de la pâtisserie événementielle. Apprenez le lissage parfait à angles droits, le drapage de la pâte à sucre de haute qualité et le modelage tridimensionnel créatif. Cet atelier est idéal pour les amateurs désireux de lancer leur activité de chez eux ou pour les boulangers-pâtissiers cherchant une spécialisation de prestige.",
+      "ar": "انضموا إلينا في ورشة العمل المكثفة لتصميم وتزيين كعكات المناسبات وأعراس الأحلام. تعلموا تحضير الكريات والحشوات الثابتة والمقاومة للحرارة، التمليس الحاد المثالي، التغليف الإبداعي بدون شقوق وصناعة الورود والمجسمات باليدين. تدريب تطبيقي بالكامل بأدوات حقيقية وشهادة في نهاية الورشة."
+    },
+    "category": {
+      "fr": "Atelier",
+      "ar": "ورشة عمل"
+    },
+    "imageSource": "https://images.unsplash.com/photo-1461088945293-0c17689e48ac?auto=format&fit=crop&q=80&w=800"
+  },
+  {
+    "id": "news-3",
+    "date": "2026-05-10",
+    "title": {
+      "fr": "Promotion Étudiante et Facilités de Paiement",
+      "ar": "تخفيضات وتسهيلات استثنائية في الدفع للطلبة"
+    },
+    "content": {
+      "fr": "Dans le but de rendre l’enseignement professionnel d’excellence accessible à tous les jeunes talents en Algérie, École Iliade propose désormais des facilités de paiement échelonnées sans frais supplémentaires pour l’ensemble de ses diplômes CAP. Des tarifs d’inscriptions réduits sont également réservés pour les dépôts administratifs de groupe d’étudiants. Contactez notre secrétariat via WhatsApp pour en savoir plus.",
+      "ar": "إيماناً منا بتمكين الشباب الجزائري الموهوب وتسهيل ولوجهم نحو التميز المهني، يسعدنا تفعيل نظام الدفع بالتقسيط المريح والمجزأ على دفعات طيلة فترة الدراسة بدون أي رسوم إضافية لجميع تخصصات شهادة الكفاءة المهنية ومختلف التأهيلات. تواصلوا مع إدارة مدرسة إيلياد عبر واتساب لتفاصيل أوسع."
+    },
+    "category": {
+      "fr": "Promotion",
+      "ar": "تسهيلات الدفع"
+    },
+    "imageSource": "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&q=80&w=800"
+  }
+]
